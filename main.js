@@ -62,27 +62,71 @@ language.onclick=()=>{
 
 // Search across all records from the initial selection. Topic filters narrow the results.
 const normalize = s => s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[-‐‑‒–—]/g,' ').toLowerCase();
-const keywords = {vcsel:'面发射 垂直腔 VCSEL',vecsel:'面发射 垂直外腔 VECSEL',qd:'量子点 激光器 qd',quantum:'量子点 激光器 量子光源 压缩光 量子噪声 quantum light sources squeezed light qd',other:'其他 other 量子点 发光器件 二极管 QLED'};
-const index = publications.map(p=>normalize([p.title,p.journal,p.year,...p.authors,p.doi,/mode-lock|comb laser/i.test(p.title)?'锁模 光梳 光频梳 comb':'',keywords[p.topic],'丁时浩'].join(' ')));
+const keywords = {
+  vcsel:'面发射 垂直腔 VCSEL', vecsel:'面发射 垂直外腔 VECSEL',
+  qd:'量子点 激光器 qd', quantum:'量子点 激光器 量子光源 压缩光 量子噪声 quantum light sources squeezed light qd',
+  other:'其他 other'
+};
+const types = {
+  article:['期刊论文','Journal'], conference:['会议论文','Conference'], preprint:['预印本','Preprint']
+};
+const index = publications.map(p=>normalize([
+  p.title,p.titleZh,p.journal,p.journalZh,p.year,p.onlineYear,p.citation,...p.authors,...(p.authorsZh||[]),
+  p.doi,p.cover,p.preprint,p.preprintTitle,p.url, ...types[p.type || 'article'],
+  p.abstractOnly?'会议摘要 abstract':'',
+  /mode.lock|comb/i.test(p.title)?'锁模 光梳 光频梳 comb':'',
+  /light.emitting diode|QLED/i.test(p.title)?'发光器件 二极管 LED':'',
+  /quantum.dot|QLED/i.test(p.title)?'量子点 QD':'',
+  keywords[p.topic],'丁时浩 Shihao Ding'
+].join(' ')));
 function matches(p) {
   if(filter==='all') return true;
   if(filter==='qd' && p.topic==='quantum') return true;
+  if(filter==='other' && p.topic==='vecsel') return true;
   return p.topic===filter;
+}
+function countPapers() {
+  const counts = {article:0,conference:0,preprint:0};
+  for(const p of filtered) counts[p.type||'article']++;
+  const n=filtered.length;
+  $('#count').textContent=t('共 '+n+' 条',n+(n===1?' record':' records'));
+  const parts = [
+    counts.article && t('期刊 '+counts.article,counts.article+' journal '+(counts.article===1?'article':'articles')),
+    counts.conference && t('会议 '+counts.conference,counts.conference+' conference '+(counts.conference===1?'record':'records')),
+    counts.preprint && t('预印本 '+counts.preprint,counts.preprint+' preprint'+(counts.preprint===1?'':'s'))
+  ].filter(Boolean);
+  $('#breakdown').textContent=parts.length>1?parts.join(' · '):'';
+}
+function paperHTML(p) {
+  const local = !english && !!p.titleZh;
+  const title=local?p.titleZh:p.title;
+  const authors=(local?p.authorsZh:p.authors).map(a=>/^(Shi-?hao Ding|丁时浩)$/.test(a)?'<strong>'+esc(a)+'</strong>':esc(a)).join(local?'、':', ');
+  const journal=local?p.journalZh:p.journal;
+  const url=esc(p.url || 'https://doi.org/'+encodeURI(p.doi));
+  const link=p.type==='preprint'?'arXiv':p.doi?'DOI':p.abstractOnly?t('摘要','Abstract'):'HAL';
+  const label=p.abstractOnly?t('会议摘要','Abstract'):t(...types[p.type||'article']);
+  let extra='';
+  if (p.onlineYear) extra=' · '+t(p.onlineYear+' 年在线发表','Online '+p.onlineYear);
+  if (p.cover) extra=' · <a href="https://doi.org/'+esc(p.cover)+'" target="_blank" rel="noopener">'+t('期刊封面','Journal cover')+'</a>';
+  if (p.preprint) extra=' · <a href="https://arxiv.org/abs/'+esc(p.preprint)+'" target="_blank" rel="noopener">arXiv:'+esc(p.preprint)+'</a>';
+  return '<article class="paper"><div class="paper-date"><time>'+p.year+'</time><small>'+label+'</small></div>'+
+    '<div lang="'+(local?'zh-CN':'en')+'"><h3><a href="'+url+'" rel="noopener" target="_blank">'+esc(title)+'</a></h3>'+
+    '<p class="authors">'+authors+'</p><p class="journal"><em>'+esc(journal)+'</em>'+
+    (p.citation?' '+esc(p.citation):'')+' ('+p.year+')'+extra+'</p></div>'+
+    '<div class="paper-actions"><a href="'+url+'" rel="noopener" target="_blank" aria-label="'+link+' '+esc(p.doi||title)+'">'+link+' '+icon('out')+'</a>'+
+    '<button data-bib="'+publications.indexOf(p)+'" aria-label="'+t('引用 ','Cite ')+esc(title)+'">'+icon('doc')+' BibTeX</button></div></article>';
 }
 function showPapers() {
   const terms=normalize(query.value.trim()).split(/\s+/);
   filtered=publications.filter((p,i)=>matches(p) && terms.every(term=>index[i].includes(term)));
   $$('.filters button').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.filter===filter)));
-  $('#count').textContent=t('共 '+filtered.length+' 篇',filtered.length+(filtered.length===1?' paper':' papers'));
+  countPapers();
   $('#export').hidden=filtered.length===0;
-  $('#papers').innerHTML=filtered.slice(0,visible).map(p=>{
-    const url='https://doi.org/'+encodeURI(p.doi);
-    const authors=p.authors.map(a=>a==='Shihao Ding'?'<strong>Shihao Ding</strong>':esc(a)).join(', ');
-    return '<article class="paper" lang="en"><time>'+p.year+'</time><div><h3><a href="'+url+'" rel="noopener" target="_blank">'+esc(p.title)+'</a></h3><p class="authors">'+authors+'</p><p class="journal"><em>'+esc(p.journal)+'</em> '+esc(p.citation)+' ('+p.year+')</p></div><div class="paper-actions"><a href="'+url+'" rel="noopener" target="_blank" aria-label="DOI '+esc(p.doi)+'">DOI '+icon('out')+'</a><button data-bib="'+publications.indexOf(p)+'" aria-label="'+t('引用 ','Cite ')+esc(p.title)+'">'+icon('doc')+' BibTeX</button></div></article>';
-  }).join('') || '<p class="empty">'+t('未找到匹配论文。','No matching papers.')+'<button class="link" id="reset">'+t('清除筛选','Clear filters')+'</button></p>';
+  $('#papers').innerHTML=filtered.slice(0,visible).map(paperHTML).join('') ||
+    '<p class="empty">'+t('未找到匹配论文。','No matching papers.')+'<button class="link" id="reset">'+t('清除筛选','Clear filters')+'</button></p>';
   const more=$('#more');
   more.hidden=filtered.length<=visible;
-  more.innerHTML=t('显示更多论文','Show more papers')+icon('down');
+  more.innerHTML=t('展开全部 '+filtered.length+' 条','Show all '+filtered.length+' records')+icon('down');
 }
 function selectFilter(value,resetSearch=false) {
   filter=value;
@@ -96,21 +140,42 @@ $('#all-link').onclick=()=>selectFilter('all',true);
 query.addEventListener('input',()=>selectFilter(filter));
 $('#more').onclick=()=>{
   const old=visible;
-  visible+=8;
+  visible=filtered.length;
   showPapers();
   $$('.paper h3 a')[old]?.focus({preventScroll:true});
 };
+function citationKey(p) {
+  const id=p.doi?.split('/').pop() || (p.abstractOnly?'LPHYS':p.url.split('/').pop());
+  return normalize(p.authors[0].split(' ').at(-1)+p.year+id).replace(/[^a-z0-9]/g,'');
+}
 function makeBib(p) {
-  const [,volume,issue,pages]=p.citation.match(/^(\d+)(?:\((\d+)\))?,\s*(.+)$/);
-  const key=p.authors[0].split(' ').at(-1)+p.year+p.doi.split('/').pop().replace(/[^A-Za-z0-9]/g,'');
-  const safe=s=>s.replace(/[%&#_$]/g,m=>'\\'+m);
-  return ['@article{'+key+',','  title = {{'+safe(p.title)+'}},','  author = {'+safe(p.authors.join(' and '))+'},','  journal = {'+safe(p.journal)+'},','  year = {'+p.year+'},','  volume = {'+volume+'},',...(issue?['  number = {'+issue+'},']:[]),'  pages = {'+pages.replace('–','--')+'},','  doi = {'+p.doi+'}','}'].join('\n');
+  const type=({conference:'inproceedings',preprint:'misc'})[p.type] || 'article';
+  const safe=s=>String(s).replaceAll('₂','2').replaceAll('‐','-').replace(/[%&#_$]/g,m=>'\\'+m);
+  const fields={title:'{'+safe(p.title)+'}',author:safe(p.authors.join(' and ')),year:p.year};
+  if(type==='misc'){
+    Object.assign(fields,{archivePrefix:'arXiv',eprint:p.citation,primaryClass:'physics.optics'});
+  }else{
+    fields[type==='article'?'journal':'booktitle']=safe(p.journal);
+    const parts=p.citation.match(/^(?:Proc\. SPIE )?(\d+)(?:\(([^)]+)\))?,\s*(.+)$/);
+    if(parts){
+      fields.volume=parts[1];
+      if(parts[2] && type==='inproceedings') fields.note='Issue '+parts[2];
+      else if(parts[2]) fields.number=parts[2];
+    }
+    const pages=parts?parts[3]:p.citation;
+    if(pages) fields.pages=pages.replace(/–/g,'--');
+    if (p.abstractOnly) fields.note='Conference abstract';
+    if (p.preprint) Object.assign(fields,{archivePrefix:'arXiv',eprint:p.preprint});
+  }
+  if(p.doi) fields.doi=p.doi;
+  if(p.url) fields.url=p.url;
+  return '@'+type+'{'+citationKey(p)+',\n'+Object.entries(fields).map(([k,v])=>'  '+k+' = {'+v+'}').join(',\n')+'\n}';
 }
 function download(papers) {
   const blob=new Blob([papers.map(makeBib).join('\n\n')+'\n'],{type:'application/x-bibtex;charset=utf-8'});
   const a=document.createElement('a');
   a.href=URL.createObjectURL(blob);
-  a.download='shihao-ding-'+(papers.length===1?papers[0].doi.replace('/','-'):filter)+'.bib';
+  a.download='shihao-ding-'+(papers.length===1?citationKey(papers[0]):filter)+'.bib';
   document.body.append(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(a.href),1500);
 }

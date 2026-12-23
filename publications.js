@@ -1,5 +1,83 @@
-// Journal articles in reverse chronological order.
+// Articles, conference contributions and preprints by publication year.
 const publications = [
+  {
+    "title": "VO₂ metasurfaces for reconfigurable generation of vortex beams",
+    "authors": [
+      "Abdul Jalal",
+      "Yichun Chen",
+      "Weifeng Zeng",
+      "Yuandong Huang",
+      "Jian Feng",
+      "Jinlong Lu",
+      "Shihao Ding",
+      "Shupeng Deng",
+      "Mojtaba Moghaddasi",
+      "Shibiao Wei",
+      "Chuyu Zhong",
+      "Hui Li",
+      "Nannan Li"
+    ],
+    "journal": "Frontiers of Physics",
+    "year": 2027,
+    "citation": "22(4), 045203",
+    "doi": "10.15302/frontphys.2027.045203",
+    "topic": "other",
+    "type": "article",
+    "onlineYear": 2026
+  },
+  {
+    "title": "Reconfigurable beam steering of multimode VCSEL using multifocal metalens based on phase-change material",
+    "authors": [
+      "Jiarui Zhao",
+      "Xihan Wu",
+      "Jian Feng",
+      "Shaochi Pan",
+      "Zhongmin He",
+      "Zhenhuan Qiu",
+      "Yichun Chen",
+      "Xing Zhang",
+      "Wei Miao",
+      "Bin Wang",
+      "Shihao Ding",
+      "Shupeng Deng",
+      "Nannan Li",
+      "Jinlong Lu",
+      "Hui Li",
+      "Junying Li",
+      "Chuyu Zhong"
+    ],
+    "journal": "Optics Communications",
+    "year": 2026,
+    "citation": "606, 132599",
+    "doi": "10.1016/j.optcom.2025.132599",
+    "topic": "vcsel",
+    "type": "article"
+  },
+  {
+    "title": "Vertical-cavity surface-emitting lasers with two controllable independent modulation cavities",
+    "authors": [
+      "Zhongmin He",
+      "Chuyu Zhong",
+      "Jian Feng",
+      "Shaochi Pan",
+      "Zhenhuan Qiu",
+      "Yichun Chen",
+      "Xing Zhang",
+      "Wei Miao",
+      "Bin Wang",
+      "Shihao Ding",
+      "Shupeng Deng",
+      "Nannan Li",
+      "Jinlong Lu",
+      "Hui Li"
+    ],
+    "journal": "Optics Communications",
+    "year": 2026,
+    "citation": "604, 132855",
+    "doi": "10.1016/j.optcom.2025.132855",
+    "topic": "vcsel",
+    "type": "article"
+  },
   {
     "title": "Polarization-selected nonlinear dynamics in a weakly optically injected 1550 nm VCSEL",
     "authors": [
@@ -17,7 +95,27 @@ const publications = [
     "year": 2026,
     "citation": "59(42), 42LT01",
     "doi": "10.1088/1361-6463/aeb30d",
-    "topic": "vcsel"
+    "topic": "vcsel",
+    "type": "article"
+  },
+  {
+    "title": "Current-Reduced 940-nm Triple-Junction VCSELs with 2.81 W/A Continuous-Wave Slope Efficiency via Mesa Diameter Engineering",
+    "authors": [
+      "Guoxian Zhang",
+      "Zhenhuan Qiu",
+      "Jinlong Lu",
+      "Shihao Ding",
+      "Chuyu Zhong",
+      "Jian Feng",
+      "Shupeng Deng",
+      "Hui Li"
+    ],
+    "journal": "2026 IEEE 11th Optoelectronics Global Conference (OGC)",
+    "year": 2026,
+    "citation": "189–192",
+    "doi": "10.1109/OGC70827.2026.11818473",
+    "topic": "vcsel",
+    "type": "conference"
   },
   {
     "title": "High-efficiency 660-nm VCSEL exhibiting 26.47% peak wall-plug efficiency and improved high-temperature performance up to 65°C",
@@ -42,7 +140,26 @@ const publications = [
     "year": 2026,
     "citation": "34(20), 38655–38666",
     "doi": "10.1364/OE.611458",
-    "topic": "vcsel"
+    "topic": "vcsel",
+    "type": "article"
+  },
+  {
+    "title": "P-3.10: Real-Time YOLOv3-Tiny Acceleration on Zynq-7035 Using a Hardware-Software Co-Design Approach",
+    "authors": [
+      "Hanyang Ye",
+      "Xiaoxuan Wen",
+      "Xiaoyu Ying",
+      "Rui Sun",
+      "Shihao Ding",
+      "Shengli Zhang",
+      "Ying Tang"
+    ],
+    "journal": "SID Symposium Digest of Technical Papers",
+    "year": 2026,
+    "citation": "57(S1), 1121–1123",
+    "doi": "10.1002/sdtp.70003_302",
+    "topic": "other",
+    "type": "conference"
   },
   {
     "title": "Suppressing Electron Leakage and Thermal Effects in Red VCSELs via Carrier-Photon Co-Engineering for High Bandwidth and Temperature Stability",
@@ -69,7 +186,51 @@ const publications = [
     "year": 2026,
     "citation": "13(15), 4398–4410",
     "doi": "10.1021/acsphotonics.6c01107",
-    "topic": "vcsel"
+    "topic": "vcsel",
+    "type": "article"
+  },
+  {
+    "title": "Bifurcation Dynamics in Coupled-Cavity Vertical-Cavity Surface-Emitting Lasers",
+    "authors": [
+      "Shaochi Pan",
+      "Junchao Lai",
+      "Ke Zhang",
+      "Jian Feng",
+      "Chuyu Zhong",
+      "Shupeng Deng",
+      "Shihao Ding",
+      "Nannan Li",
+      "Jinlong Lu",
+      "Hui Li",
+      "Cun-Zheng Ning"
+    ],
+    "journal": "2026 Photonics Global Conference (PGC)",
+    "year": 2026,
+    "citation": "1–3",
+    "doi": "10.1109/PGC72042.2026.11780529",
+    "topic": "vcsel",
+    "type": "conference"
+  },
+  {
+    "title": "Dirac-buffer-layer valley hall photonic crystal cavities for group velocity engineering and power scaling with terahertz quantum cascade lasers",
+    "authors": [
+      "Ziyue Sun",
+      "Shufan Yao",
+      "Xinjia Yao",
+      "Jian Feng",
+      "Chuyu Zhong",
+      "Shihao Ding",
+      "Shupeng Deng",
+      "Nannan Li",
+      "Hui Li",
+      "Jinlong Lu"
+    ],
+    "journal": "Results in Optics",
+    "year": 2026,
+    "citation": "25, 101194",
+    "doi": "10.1016/j.rio.2026.101194",
+    "topic": "other",
+    "type": "article"
   },
   {
     "title": "AM and FM mode-locking dynamics in a semiconductor quantum-dot laser",
@@ -88,7 +249,26 @@ const publications = [
     "year": 2026,
     "citation": "34(14), 26254–26270",
     "doi": "10.1364/OE.601118",
-    "topic": "qd"
+    "topic": "qd",
+    "type": "article"
+  },
+  {
+    "title": "A Free-Space Optical Communication Link Enabled by Quantum Dot Comb Laser",
+    "authors": [
+      "Shujie Pan",
+      "Dingyi Wu",
+      "Shihao Ding",
+      "Junjie Yang",
+      "Xi Xiao",
+      "Chao Zhao",
+      "Siming Chen"
+    ],
+    "journal": "2026 31st OptoElectronics and Communications Conference (OECC)",
+    "year": 2026,
+    "citation": "1–2",
+    "doi": "10.1109/OECC68564.2026.11799712",
+    "topic": "qd",
+    "type": "conference"
   },
   {
     "title": "Controlling the optical-feedback-instability of VCSELs through inter-mesa coupling",
@@ -110,7 +290,8 @@ const publications = [
     "year": 2026,
     "citation": "128(21), 211103",
     "doi": "10.1063/5.0320935",
-    "topic": "vcsel"
+    "topic": "vcsel",
+    "type": "article"
   },
   {
     "title": "High-power dual-wavelength vertical external cavity surface emitting laser enabled by parity-time symmetric cavity design",
@@ -134,7 +315,8 @@ const publications = [
     "year": 2026,
     "citation": "34(8), 15280–15292",
     "doi": "10.1364/OE.587905",
-    "topic": "vecsel"
+    "topic": "vecsel",
+    "type": "article"
   },
   {
     "title": "Breaking the Bandwidth Limit of Vertical-Cavity Surface-Emitting Lasers by Selective Spatial-Mode Outcoupling",
@@ -160,7 +342,35 @@ const publications = [
     "year": 2026,
     "citation": "20(5), e00880",
     "doi": "10.1002/lpor.202500880",
-    "topic": "vcsel"
+    "topic": "vcsel",
+    "type": "article"
+  },
+  {
+    "title": "Design and simulation of resonant-periodic-gain cavity high-speed VCSELs and carrier transport influence on their modulation characteristics",
+    "authors": [
+      "Jian Feng",
+      "Hui Li",
+      "Wei Miao",
+      "Shaochi Pan",
+      "Bin Wang",
+      "Zhao Chen",
+      "Xing Zhang",
+      "Chuyu Zhong",
+      "Shupeng Deng",
+      "Shihao Ding",
+      "Jinlong Lu",
+      "Nannan Li",
+      "Yanjing Wang",
+      "Cunzhu Tong",
+      "Cunzheng Ning"
+    ],
+    "journal": "Chinese Optics Letters",
+    "year": 2026,
+    "citation": "24(1), 012601",
+    "doi": "10.3788/COL202624.012601",
+    "topic": "vcsel",
+    "type": "article",
+    "onlineYear": 2025
   },
   {
     "title": "Polarization discrimination and signal-integrity optimization for 1060 nm elliptical-aperture vertical-cavity surface-emitting lasers",
@@ -185,7 +395,8 @@ const publications = [
     "year": 2025,
     "citation": "33(26), 53902–53918",
     "doi": "10.1364/OE.577125",
-    "topic": "vcsel"
+    "topic": "vcsel",
+    "type": "article"
   },
   {
     "title": "Temperature-Stabilized 850 nm High-Speed VCSEL With Modulation Bandwidth Over 30 GHz",
@@ -205,7 +416,36 @@ const publications = [
     "year": 2025,
     "citation": "37(24), 1417–1420",
     "doi": "10.1109/LPT.2025.3607402",
-    "topic": "vcsel"
+    "topic": "vcsel",
+    "type": "article"
+  },
+  {
+    "title": "Tunable amplitude and frequency modulated optical frequency combs in external-cavity-locked quantum dot lasers",
+    "authors": [
+      "Wenlu Wang",
+      "Jianan Duan",
+      "Shihao Ding",
+      "Bo Yang",
+      "Xiangru Cui",
+      "Xin Meng",
+      "Mingzhao Shi",
+      "Heming Huang",
+      "Shiyuan Zhao",
+      "Feng He",
+      "Jiawei Wang",
+      "Xiaochuan Xu",
+      "Yong Yao",
+      "Zihao Wang",
+      "Ting Wang",
+      "Jianjun Zhang",
+      "Frédéric Grillot"
+    ],
+    "journal": "Advanced Photonics",
+    "year": 2025,
+    "citation": "7(6), 066011",
+    "doi": "10.1117/1.ap.7.6.066011",
+    "topic": "qd",
+    "type": "article"
   },
   {
     "title": "Gain spectrum engineering for temperature-insensitive 980 nm VCSEL performance using heterogeneous quantum wells",
@@ -227,7 +467,108 @@ const publications = [
     "year": 2025,
     "citation": "21, 100912",
     "doi": "10.1016/j.rio.2025.100912",
-    "topic": "vcsel"
+    "topic": "vcsel",
+    "type": "article"
+  },
+  {
+    "title": "Investigation of the Characteristics of a 1060 nm VCSEL with High Modulation Bandwidth Based on a Composite Oxide Confinement Structure (Invited)",
+    "titleZh": "基于复合氧化结构的 1060 nm 高调制带宽 VCSEL 特性研究（特邀）",
+    "authors": [
+      "Bin Wang",
+      "Hui Li",
+      "Jian Feng",
+      "Wei Miao",
+      "Xing Zhang",
+      "Shupeng Deng",
+      "Chuyu Zhong",
+      "Shihao Ding",
+      "Zhenhuan Qiu",
+      "Zhongmin He",
+      "Yichun Chen",
+      "Guanghai Guo"
+    ],
+    "authorsZh": [
+      "王彬",
+      "李惠",
+      "冯健",
+      "苗威",
+      "张幸",
+      "邓舒鹏",
+      "钟础宇",
+      "丁时浩",
+      "邱振寰",
+      "何众民",
+      "陈伊纯",
+      "郭广海"
+    ],
+    "journal": "Chinese Journal of Lasers",
+    "journalZh": "中国激光",
+    "year": 2025,
+    "citation": "52(16), 1603030",
+    "doi": "10.3788/CJL250624",
+    "topic": "vcsel",
+    "type": "article"
+  },
+  {
+    "title": "Tunable topologically protected transmissive structural colors in layered film structures with high purity and brightness",
+    "authors": [
+      "Jinlong Lu",
+      "Jian Feng",
+      "Xing Zhang",
+      "Chuyu Zhong",
+      "Shihao Ding",
+      "Shupeng Deng",
+      "Nannan Li",
+      "Hui Li"
+    ],
+    "journal": "Optics Express",
+    "year": 2025,
+    "citation": "33(12), 24563–24575",
+    "doi": "10.1364/OE.563244",
+    "topic": "other",
+    "type": "article"
+  },
+  {
+    "title": "Comprehensive Parameterization of Multi-Mode VCSELs Based on the Spin-Flip Model",
+    "authors": [
+      "Wenjie Rao",
+      "Jilong Li",
+      "Shaochi Pan",
+      "Xianglai Zeng",
+      "Jian Feng",
+      "Chuyu Zhong",
+      "Shupeng Deng",
+      "Hui Li",
+      "Jianan Duan",
+      "Shihao Ding"
+    ],
+    "journal": "2025 Photonics Global Conference (PGC)",
+    "year": 2025,
+    "citation": "1–3",
+    "doi": "10.1109/PGC68487.2025.11319459",
+    "topic": "vcsel",
+    "type": "conference"
+  },
+  {
+    "title": "Feedback-Controlled Frequency Comb in Quantum Dot Lasers",
+    "authors": [
+      "Wenlu Wang",
+      "Shihao Ding",
+      "Zihao Wang",
+      "Ting Wang",
+      "Bo Yang",
+      "Jianjun Zhang",
+      "Xiaochuan Xu",
+      "Heming Huang",
+      "Frédéric Grillot",
+      "Jianan Duan"
+    ],
+    "journal": "Optical Fiber Communication Conference (OFC) 2025",
+    "year": 2025,
+    "citation": "W1G.1",
+    "doi": "10.1364/OFC.2025.W1G.1",
+    "topic": "qd",
+    "type": "conference"
   },
   {
     "title": "Improvement of optical noise in optical-injection-locked quantum dot lasers epitaxially grown on silicon by reducing external carrier noise",
@@ -246,7 +587,8 @@ const publications = [
     "year": 2024,
     "citation": "6(4), 045021",
     "doi": "10.1088/2515-7647/ad8616",
-    "topic": "qd"
+    "topic": "qd",
+    "type": "article"
   },
   {
     "title": "Intensity noise reduction in quantum dot comb laser by lower external carrier fluctuations",
@@ -268,7 +610,8 @@ const publications = [
     "year": 2024,
     "citation": "49(17), 5007–5010",
     "doi": "10.1364/OL.532012",
-    "topic": "qd"
+    "topic": "qd",
+    "type": "article"
   },
   {
     "title": "Broadband amplitude squeezing at room temperature in electrically driven quantum dot lasers",
@@ -285,7 +628,28 @@ const publications = [
     "year": 2024,
     "citation": "6(3), L032021",
     "doi": "10.1103/PhysRevResearch.6.L032021",
-    "topic": "quantum"
+    "topic": "quantum",
+    "type": "article",
+    "preprint": "2309.09703",
+    "preprintTitle": "Broadband amplitude squeezing in electrically driven quantum dot lasers"
+  },
+  {
+    "title": "Broadband Amplitude Squeezing in Electrically Driven Quantum Dot Lasers at Room Temperature",
+    "authors": [
+      "Shihao Ding",
+      "Shiyuan Zhao",
+      "Nicolas Fabre",
+      "Nadia Belabas",
+      "Heming Huang",
+      "Frédéric Grillot"
+    ],
+    "journal": "32nd Annual International Laser Physics Workshop (LPHYS 2024)",
+    "citation": "",
+    "year": 2024,
+    "topic": "quantum",
+    "type": "conference",
+    "abstractOnly": true,
+    "url": "https://www.lasphys.com/workshops/abstracts/files/2024/65/8b/cb/18bd0f9ded1627d9f1ca5636df/abstract.pdf"
   },
   {
     "title": "Observation of amplitude squeezing in a constant-current-driven distributed feedback quantum dot laser with optical feedback",
@@ -299,7 +663,25 @@ const publications = [
     "year": 2024,
     "citation": "1(2), 026104",
     "doi": "10.1063/5.0191416",
-    "topic": "quantum"
+    "topic": "quantum",
+    "type": "article"
+  },
+  {
+    "title": "Analyzing Frequency Combs in Multi-section Hybrid Silicon Quantum Dot Laser Using Hanbury Brown-Twiss Measurements",
+    "authors": [
+      "Mingzhao Shi",
+      "Shihao Ding",
+      "Heming Huang",
+      "Geza Kurczveil",
+      "Raymond G. Beausoleil",
+      "Frédéric Grillot"
+    ],
+    "journal": "The 25th European Conference on Integrated Optics",
+    "year": 2024,
+    "citation": "506–510",
+    "doi": "10.1007/978-3-031-63378-2_82",
+    "topic": "qd",
+    "type": "conference"
   },
   {
     "title": "Impact of external carrier noise on the linewidth enhancement factor of a quantum dot distributed feedback laser",
@@ -313,7 +695,8 @@ const publications = [
     "year": 2023,
     "citation": "31(21), 35343–35353",
     "doi": "10.1364/OE.496131",
-    "topic": "qd"
+    "topic": "qd",
+    "type": "article"
   },
   {
     "title": "Reflection sensitivity of dual-state quantum dot lasers",
@@ -333,7 +716,126 @@ const publications = [
     "year": 2023,
     "citation": "11(10), 1713–1722",
     "doi": "10.1364/PRJ.494393",
-    "topic": "qd"
+    "topic": "qd",
+    "type": "article"
+  },
+  {
+    "title": "Unveiling the dynamical diversity of quantum dot lasers subject to optoelectronic feedback",
+    "authors": [
+      "Shihao Ding",
+      "Shiyuan Zhao",
+      "Justin Norman",
+      "Bozhang Dong",
+      "Heming Huang",
+      "John Bowers",
+      "Frédéric Grillot"
+    ],
+    "journal": "arXiv",
+    "year": 2023,
+    "citation": "2309.14056",
+    "doi": "10.48550/arXiv.2309.14056",
+    "topic": "qd",
+    "type": "preprint",
+    "url": "https://arxiv.org/abs/2309.14056"
+  },
+  {
+    "title": "Generation of non-classical light using semiconductor quantum dot lasers",
+    "authors": [
+      "Shiyuan Zhao",
+      "Shihao Ding",
+      "Heming Huang",
+      "Isabelle Zaquine",
+      "Nadia Belabas",
+      "Frédéric Grillot"
+    ],
+    "journal": "2023 IEEE Photonics Society Summer Topicals Meeting Series (SUM)",
+    "year": 2023,
+    "citation": "1–2",
+    "doi": "10.1109/SUM57928.2023.10224418",
+    "topic": "quantum",
+    "type": "conference"
+  },
+  {
+    "title": "Full parameter extraction of a temperature-insensitive quantum well DFB laser using an optical injection technique",
+    "authors": [
+      "Shihao Ding",
+      "Nate Doggett",
+      "Daniel J. Herrera",
+      "Heming Huang",
+      "Vassilios I. Kovanis",
+      "Luke F. Lester",
+      "Frédéric Grillot"
+    ],
+    "journal": "Physics and Simulation of Optoelectronic Devices XXXI",
+    "year": 2023,
+    "citation": "Proc. SPIE 12415, 124150D",
+    "doi": "10.1117/12.2650460",
+    "topic": "other",
+    "type": "conference"
+  },
+  {
+    "title": "Intensity noise and nonlinear properties of a hybrid plasmonic distributed feedback laser",
+    "authors": [
+      "Di Cui",
+      "J. Chen",
+      "Heming Huang",
+      "Shihao Ding",
+      "D. Costantini",
+      "R. Colombelli",
+      "A. Bousseskou",
+      "Frédéric Grillot"
+    ],
+    "journal": "2022 IEEE Photonics Conference (IPC)",
+    "year": 2022,
+    "citation": "1–2",
+    "doi": "10.1109/IPC53466.2022.9975539",
+    "topic": "other",
+    "type": "conference"
+  },
+  {
+    "title": "80 GHz compact photonic microwave generation from a solitary distributed feedback laser on silicon",
+    "authors": [
+      "Frédéric Grillot",
+      "G. Callado",
+      "Shihao Ding",
+      "T. Verolet",
+      "J. Decobert",
+      "C. Jany",
+      "K. Hassan",
+      "S. Malhouitre",
+      "D. Make",
+      "A. Coquiard",
+      "S. Combrie",
+      "A. Shen",
+      "A. de Rossi"
+    ],
+    "journal": "2022 28th International Semiconductor Laser Conference (ISLC)",
+    "year": 2022,
+    "citation": "1–2",
+    "doi": "10.23919/ISLC52947.2022.9943524",
+    "topic": "other",
+    "type": "conference"
+  },
+  {
+    "title": "Capacitance–voltage characteristics of perovskite light-emitting diodes: Modeling and implementing on the analysis of carrier behaviors",
+    "authors": [
+      "Xiangtian Xiao",
+      "Taikang Ye",
+      "Jiayun Sun",
+      "Xiangwei Qu",
+      "Zhenwei Ren",
+      "Dan Wu",
+      "Shihao Ding",
+      "Xiao Wei Sun",
+      "Wallace C. H. Choy",
+      "Kai Wang"
+    ],
+    "journal": "Applied Physics Letters",
+    "year": 2022,
+    "citation": "120(24), 243501",
+    "doi": "10.1063/5.0088231",
+    "topic": "other",
+    "type": "article"
   },
   {
     "title": "Four-wave mixing in 1.3 μm epitaxial quantum dot lasers directly grown on silicon",
@@ -352,7 +854,8 @@ const publications = [
     "year": 2022,
     "citation": "10(5), 1264–1270",
     "doi": "10.1364/PRJ.448082",
-    "topic": "qd"
+    "topic": "qd",
+    "type": "article"
   },
   {
     "title": "Reflection sensitivity of InAs/GaAs epitaxial quantum dot lasers under direct modulation",
@@ -367,7 +870,41 @@ const publications = [
     "year": 2022,
     "citation": "58(9), 363–365",
     "doi": "10.1049/ell2.12440",
-    "topic": "qd"
+    "topic": "qd",
+    "type": "article"
+  },
+  {
+    "title": "Enhanced four-wave mixing dynamics in epitaxial quantum dot laser on silicon",
+    "authors": [
+      "Shihao Ding",
+      "Bozhang Dong",
+      "Weng Chow",
+      "John Bowers",
+      "Frédéric Grillot"
+    ],
+    "journal": "Nonlinear Photonics, Optica Advanced Photonics Congress 2022",
+    "year": 2022,
+    "citation": "NpTh3D.1",
+    "doi": "10.1364/NP.2022.NpTh3D.1",
+    "topic": "qd",
+    "type": "conference"
+  },
+  {
+    "title": "Multimode Physics in the Mode Locking of Semiconductor Quantum Dot Lasers",
+    "authors": [
+      "Frédéric Grillot",
+      "Weng W. Chow",
+      "Bozhang Dong",
+      "Shihao Ding",
+      "Heming Huang",
+      "John Bowers"
+    ],
+    "journal": "Applied Sciences",
+    "year": 2022,
+    "citation": "12(7), 3504",
+    "doi": "10.3390/app12073504",
+    "topic": "qd",
+    "type": "article"
   },
   {
     "title": "Spectral dispersion of the linewidth enhancement factor and four wave mixing conversion efficiency of an InAs/GaAs multimode quantum dot laser",
@@ -382,7 +919,132 @@ const publications = [
     "year": 2022,
     "citation": "120(8), 081105",
     "doi": "10.1063/5.0077221",
-    "topic": "qd"
+    "topic": "qd",
+    "type": "article"
+  },
+  {
+    "title": "High Performance Inkjet-Printed Quantum-Dot Light-Emitting Diodes with High Operational Stability",
+    "authors": [
+      "Siqi Jia",
+      "Haodong Tang",
+      "Jingrui Ma",
+      "Shihao Ding",
+      "Xiangwei Qu",
+      "Bing Xu",
+      "Zhenghui Wu",
+      "Guangyu Li",
+      "Pai Liu",
+      "Kai Wang",
+      "Xiao Wei Sun"
+    ],
+    "journal": "Advanced Optical Materials",
+    "year": 2021,
+    "citation": "9(22), 2101069",
+    "doi": "10.1002/adom.202101069",
+    "topic": "other",
+    "type": "article"
+  },
+  {
+    "title": "P-14.3: Inkjet Printed QLED with Enhanced Efficiency and Stability Based on Optimized Hole Transport Layer with Less Side Emission",
+    "authors": [
+      "Haodong Tang",
+      "Siqi Jia",
+      "Shihao Ding",
+      "Pai Liu",
+      "Jingrui Ma",
+      "Kai Wang",
+      "Xiao Wei Sun"
+    ],
+    "journal": "SID Symposium Digest of Technical Papers",
+    "year": 2021,
+    "citation": "52(S2), 1056",
+    "doi": "10.1002/sdtp.15374",
+    "topic": "other",
+    "type": "conference"
+  },
+  {
+    "title": "The above-threshold linewidth enhancement factor of silicon-based quantum dot lasers",
+    "authors": [
+      "Shihao Ding",
+      "Bozhang Dong",
+      "Heming Huang",
+      "John E. Bowers",
+      "Frederic Grillot"
+    ],
+    "journal": "2021 IEEE 17th International Conference on Group IV Photonics (GFP)",
+    "year": 2021,
+    "citation": "1–2",
+    "doi": "10.1109/GFP51802.2021.9673822",
+    "topic": "qd",
+    "type": "conference"
+  },
+  {
+    "title": "High-Performance Ultrapure Green CdSe/CdS Core/Crown Nanoplatelet Light-Emitting Diodes by Suppressing Nonradiative Energy Transfer",
+    "authors": [
+      "Zuoliang Wen",
+      "Pai Liu",
+      "Jingrui Ma",
+      "Siqi Jia",
+      "Xiangtian Xiao",
+      "Shihao Ding",
+      "Haodong Tang",
+      "Hongcheng Yang",
+      "Chaojian Zhang",
+      "Xiangwei Qu",
+      "Bing Xu",
+      "Kai Wang",
+      "Kie Leong Teo",
+      "Xiao Wei Sun"
+    ],
+    "journal": "Advanced Electronic Materials",
+    "year": 2021,
+    "citation": "7(7), 2000965",
+    "doi": "10.1002/aelm.202000965",
+    "topic": "other",
+    "type": "article"
+  },
+  {
+    "title": "Alloyed Green-Emitting CdZnSeS/ZnS Quantum Dots with Dense Protective Layers for Stable Lighting and Display Applications",
+    "authors": [
+      "Hongcheng Yang",
+      "Yizun Liu",
+      "Junjie Hao",
+      "Haodong Tang",
+      "Shihao Ding",
+      "Zhaojin Wang",
+      "Fan Fang",
+      "Dan Wu",
+      "Wenda Zhang",
+      "Haochen Liu",
+      "Bing Xu",
+      "Rui Lu",
+      "Lei Yang",
+      "Pai Liu",
+      "Kai Wang",
+      "Xiao Wei Sun"
+    ],
+    "journal": "ACS Applied Materials & Interfaces",
+    "year": 2021,
+    "citation": "13(27), 32217–32225",
+    "doi": "10.1021/acsami.1c07647",
+    "topic": "other",
+    "type": "article"
+  },
+  {
+    "title": "Efficient transparent quantum-dot light-emitting diodes with an inverted architecture",
+    "authors": [
+      "Nan Zhang",
+      "Shihao Ding",
+      "Kai Wang",
+      "Quan Lyu",
+      "Wei Xiao Sun"
+    ],
+    "journal": "Optical Materials Express",
+    "year": 2021,
+    "citation": "11(7), 2145–2152",
+    "doi": "10.1364/OME.427874",
+    "topic": "other",
+    "type": "article"
   },
   {
     "title": "Improved Ink-Jet-Printed CdSe Quantum Dot Light-Emitting Diodes with Minimized Hole Transport Layer Erosion",
@@ -408,7 +1070,68 @@ const publications = [
     "year": 2021,
     "citation": "3(7), 3005–3014",
     "doi": "10.1021/acsaelm.1c00210",
-    "topic": "other"
+    "topic": "other",
+    "type": "article"
+  },
+  {
+    "title": "Colloidal PbS Quantum Dots for Visible-to-Near-Infrared Optical Internet of Things",
+    "authors": [
+      "Aigerim Tankimanova",
+      "Chun Hong Kang",
+      "Omar Alkhazragi",
+      "Haodong Tang",
+      "Meiwei Kong",
+      "Lutfan Sinatra",
+      "Marat Lutfullin",
+      "Depeng Li",
+      "Shihao Ding",
+      "Bing Xu",
+      "Osman Bakr",
+      "Kai Wang",
+      "Xiao Wei Sun",
+      "Tien Khee Ng",
+      "Boon S. Ooi"
+    ],
+    "journal": "IEEE Photonics Journal",
+    "year": 2021,
+    "citation": "13(2), 1–11",
+    "doi": "10.1109/JPHOT.2021.3066521",
+    "topic": "other",
+    "type": "article"
+  },
+  {
+    "title": "Linewidth enhancement factor measurement by using phase modulation method for epitaxial quantum dot laser on silicon",
+    "authors": [
+      "Shihao Ding",
+      "Bozhang Dong",
+      "Heming Huang",
+      "John E Bowers",
+      "Frédéric Grillot"
+    ],
+    "journal": "34th Semiconductor and Integrated OptoElectronics (SIOE 2021)",
+    "year": 2021,
+    "citation": "",
+    "topic": "qd",
+    "type": "conference",
+    "url": "https://hal.science/hal-03363642v1"
+  },
+  {
+    "title": "High-performance perovskite light-emitting diodes based on double hole transport layers",
+    "authors": [
+      "Weigao Wang",
+      "Zhenghui Wu",
+      "Taikang Ye",
+      "Shihao Ding",
+      "Kai Wang",
+      "Zhengchun Peng",
+      "Xiao Wei Sun"
+    ],
+    "journal": "Journal of Materials Chemistry C",
+    "year": 2021,
+    "citation": "9(6), 2115–2122",
+    "doi": "10.1039/D0TC05669C",
+    "topic": "other",
+    "type": "article"
   },
   {
     "title": "Green InP/ZnSeS/ZnS Core Multi‐Shelled Quantum Dots Synthesized with Aminophosphine for Effective Display Applications",
@@ -427,7 +1150,33 @@ const publications = [
     "year": 2021,
     "citation": "31(11), 2008453",
     "doi": "10.1002/adfm.202008453",
-    "topic": "other"
+    "topic": "other",
+    "type": "article"
+  },
+  {
+    "title": "High-Performance Blue Perovskite Light-Emitting Diodes Enabled by Efficient Energy Transfer between Coupled Quasi-2D Perovskite Layers",
+    "authors": [
+      "Zhenwei Ren",
+      "Jiahao Yu",
+      "Zhaotong Qin",
+      "Jing Wang",
+      "Jiayun Sun",
+      "Christopher C. S. Chan",
+      "Shihao Ding",
+      "Kai Wang",
+      "Rui Chen",
+      "Kam Sing Wong",
+      "Xinhui Lu",
+      "Wan-Jian Yin",
+      "Wallace C. H. Choy"
+    ],
+    "journal": "Advanced Materials",
+    "year": 2021,
+    "citation": "33(1), 2005570",
+    "doi": "10.1002/adma.202005570",
+    "topic": "other",
+    "type": "article",
+    "cover": "10.1002/adma.202170006"
   },
   {
     "title": "InP/ZnS/ZnS Core/Shell Blue Quantum Dots for Efficient Light‐Emitting Diodes",
@@ -448,7 +1197,78 @@ const publications = [
     "year": 2020,
     "citation": "30(49), 2005303",
     "doi": "10.1002/adfm.202005303",
-    "topic": "other"
+    "topic": "other",
+    "type": "article"
+  },
+  {
+    "title": "Optical Tunneling to Improve Light Extraction in Quantum Dot and Perovskite Light-Emitting Diodes",
+    "authors": [
+      "Guanding Mei",
+      "Dan Wu",
+      "Shihao Ding",
+      "Wallace C. H. Choy",
+      "Kai Wang",
+      "Xiao Wei Sun"
+    ],
+    "journal": "IEEE Photonics Journal",
+    "year": 2020,
+    "citation": "12(6), 1–14",
+    "doi": "10.1109/JPHOT.2020.3038275",
+    "topic": "other",
+    "type": "article"
+  },
+  {
+    "title": "Factors influencing the working temperature of quantum dot light-emitting diodes",
+    "authors": [
+      "Tianqi Zhang",
+      "Haodong Tang",
+      "Shuling Zhou",
+      "Shihao Ding",
+      "Xiangtian Xiao",
+      "Zuoliang Wen",
+      "Gaoqiang Niu",
+      "Xiaobing Luo",
+      "Fei Wang",
+      "Xiao Wei Sun",
+      "Guichuan Xing",
+      "Kai Wang"
+    ],
+    "journal": "Optics Express",
+    "year": 2020,
+    "citation": "28(23), 34167–34179",
+    "doi": "10.1364/OE.410393",
+    "topic": "other",
+    "type": "article"
+  },
+  {
+    "title": "A new finding in positive aging of QLED",
+    "authors": [
+      "Shihao Ding",
+      "Zhenghui Wu",
+      "Xiao Wei Sun"
+    ],
+    "journal": "Proceedings of the International Display Workshops",
+    "year": 2020,
+    "citation": "27, 811",
+    "doi": "10.36463/idw.2020.0811",
+    "topic": "other",
+    "type": "conference"
+  },
+  {
+    "title": "InP/ZnSe/ZnS/ZnS Blue Quantum Dots for Efficient Light-Emitting Diodes",
+    "authors": [
+      "Wenda Zhang",
+      "Shihao Ding",
+      "Pai Liu",
+      "Xiao Wei Sun",
+      "Kai Wang"
+    ],
+    "journal": "Proceedings of the International Display Workshops",
+    "year": 2020,
+    "citation": "27, 803",
+    "doi": "10.36463/idw.2020.0803",
+    "topic": "other",
+    "type": "conference"
   },
   {
     "title": "Impact of the resistive switching effects in ZnMgO electron transport layer on the aging characteristics of quantum dot light-emitting diodes",
@@ -465,7 +1285,96 @@ const publications = [
     "year": 2020,
     "citation": "117(9), 093501",
     "doi": "10.1063/5.0019140",
-    "topic": "other"
+    "topic": "other",
+    "type": "article"
+  },
+  {
+    "title": "72-4: Spectrum Narrowing and Efficiency Enhancement of Quantum Dot Light-Emitting Diodes by Microcavity",
+    "authors": [
+      "Shihao Ding",
+      "Rui Cai",
+      "Xiangtian Xiao",
+      "Zhenghui Wu",
+      "Bing Xu",
+      "Kai Wang",
+      "Xiao Wei Sun"
+    ],
+    "journal": "SID Symposium Digest of Technical Papers",
+    "year": 2020,
+    "citation": "51(1), 1082–1085",
+    "doi": "10.1002/sdtp.14062",
+    "topic": "other",
+    "type": "conference"
+  },
+  {
+    "title": "Enhancing stability of CsPbBr3 nanocrystals light-emitting diodes through polymethylmethacrylate physical adsorption",
+    "authors": [
+      "Zhaojin Wang",
+      "Xiangtian Xiao",
+      "Jian Shen",
+      "Pai Liu",
+      "Dan Wu",
+      "Xiaobing Tang",
+      "Guanding Mei",
+      "Jiayun Sun",
+      "Hongcheng Yang",
+      "Xiang Li",
+      "Zhenghui Wu",
+      "Qifei Xie",
+      "Fan Fang",
+      "Shihao Ding",
+      "Wallace C.H. Choy",
+      "Xiao Wei Sun",
+      "Kai Wang"
+    ],
+    "journal": "Nano Select",
+    "year": 2020,
+    "citation": "1(3), 372–381",
+    "doi": "10.1002/nano.202000037",
+    "topic": "other",
+    "type": "article"
+  },
+  {
+    "title": "Enhanced hole injection assisted by electric dipoles for efficient perovskite light-emitting diodes",
+    "authors": [
+      "Xiangtian Xiao",
+      "Kai Wang",
+      "Taikang Ye",
+      "Rui Cai",
+      "Zhenwei Ren",
+      "Dan Wu",
+      "Xiangwei Qu",
+      "Jiayun Sun",
+      "Shihao Ding",
+      "Xiao Wei Sun",
+      "Wallace C. H. Choy"
+    ],
+    "journal": "Communications Materials",
+    "year": 2020,
+    "citation": "1(1), 81",
+    "doi": "10.1038/s43246-020-00084-0",
+    "topic": "other",
+    "type": "article"
+  },
+  {
+    "title": "Facile In Situ Fabrication of Cs4PbBr6/CsPbBr3 Nanocomposite Containing Polymer Films for Ultrawide Color Gamut Displays",
+    "authors": [
+      "Xiang Li",
+      "Zuoliang Wen",
+      "Shihao Ding",
+      "Fan Fang",
+      "Bing Xu",
+      "Jiayun Sun",
+      "Chenxi Liu",
+      "Kai Wang",
+      "Xiao Wei Sun"
+    ],
+    "journal": "Advanced Optical Materials",
+    "year": 2020,
+    "citation": "8(13), 2000232",
+    "doi": "10.1002/adom.202000232",
+    "topic": "other",
+    "type": "article"
   },
   {
     "title": "High performance top-emitting quantum dot light-emitting diodes with interfacial modification",
@@ -484,6 +1393,130 @@ const publications = [
     "year": 2020,
     "citation": "10(6), 065308",
     "doi": "10.1063/5.0005657",
-    "topic": "other"
+    "topic": "other",
+    "type": "article"
+  },
+  {
+    "title": "Bright infra-red quantum dot light-emitting diodes through efficient suppressing of electrons",
+    "authors": [
+      "Mikita Marus",
+      "Y. Xia",
+      "Huaying Zhong",
+      "Depeng Li",
+      "Shihao Ding",
+      "U. Turavets",
+      "Bing Xu",
+      "Kai Wang",
+      "J. Zhang",
+      "Xiao Wei Sun"
+    ],
+    "journal": "Applied Physics Letters",
+    "year": 2020,
+    "citation": "116(19), 191103",
+    "doi": "10.1063/5.0005843",
+    "topic": "other",
+    "type": "article"
+  },
+  {
+    "title": "Printable CsPbBr3 perovskite quantum dot ink for coffee ring-free fluorescent microarrays using inkjet printing",
+    "authors": [
+      "Aijing Gao",
+      "Jia Yan",
+      "Zhaojin Wang",
+      "Pai Liu",
+      "Dan Wu",
+      "Xiaobing Tang",
+      "Fan Fang",
+      "Shihao Ding",
+      "Xiang Li",
+      "Jiayun Sun",
+      "Meijuan Cao",
+      "Liduo Wang",
+      "Luhai Li",
+      "Kai Wang",
+      "Xiao Wei Sun"
+    ],
+    "journal": "Nanoscale",
+    "year": 2020,
+    "citation": "12(4), 2569–2577",
+    "doi": "10.1039/C9NR09651E",
+    "topic": "other",
+    "type": "article"
+  },
+  {
+    "title": "Ultrawide color gamut LCD display with CdSe/CdS nanoplatelets",
+    "authors": [
+      "Zuoliang Wen",
+      "Fan Fang",
+      "Chaojian Zhang",
+      "Shihao Ding",
+      "Jiayun Sun",
+      "Haodong Tang",
+      "Bing Xu",
+      "Kai Wang",
+      "Kie Leong Teo",
+      "Xiao Wei Sun"
+    ],
+    "journal": "Journal of the Society for Information Display",
+    "year": 2019,
+    "citation": "27(10), 587–596",
+    "doi": "10.1002/jsid.781",
+    "topic": "other",
+    "type": "article"
+  },
+  {
+    "title": "75-3: Ultrawide color gamut LCD display with CdSe/CdS nanoplatelets",
+    "authors": [
+      "Zuoliang Wen",
+      "Fan Fang",
+      "Chaojian Zhang",
+      "Shihao Ding",
+      "Haodong Tang",
+      "Bing Xu",
+      "Kai Wang",
+      "Kie Leong Teo",
+      "Xiao Wei Sun"
+    ],
+    "journal": "SID Symposium Digest of Technical Papers",
+    "year": 2019,
+    "citation": "50(1), 1071–1074",
+    "doi": "10.1002/sdtp.13113",
+    "topic": "other",
+    "type": "conference"
+  },
+  {
+    "title": "Structural design and fabrication of 830 nm GaAsP/AlGaAs low polarization superluminescent diode with tensile-strained wells",
+    "authors": [
+      "Shang-jun Liu",
+      "Yong Zhou",
+      "Shuai Zhou",
+      "Cai-ping Mo",
+      "Hong Zhao",
+      "Shi-hao Ding",
+      "Kun Tian",
+      "Zu-rong Tang"
+    ],
+    "journal": "Journal of Materials Science: Materials in Electronics",
+    "year": 2018,
+    "citation": "29(12), 10102–10108",
+    "doi": "10.1007/s10854-018-9055-7",
+    "topic": "other",
+    "type": "article"
+  },
+  {
+    "title": "Sign change of magnetoresistance in Gd-doped amorphous carbon granular films",
+    "authors": [
+      "Shihao Ding",
+      "Chao Jin",
+      "Ziwei Fan",
+      "Peng Li",
+      "Haili Bai"
+    ],
+    "journal": "Physical Chemistry Chemical Physics",
+    "year": 2015,
+    "citation": "17(45), 30695–30701",
+    "doi": "10.1039/C5CP05070G",
+    "topic": "other",
+    "type": "article"
   }
 ];
