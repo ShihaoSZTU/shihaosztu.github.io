@@ -74,12 +74,16 @@ nav a[aria-current]::after {transform:scaleX(1)}
 .art:hover {box-shadow:0 6px 18px #0a2d5714;border-color:#a2bddf}
 .art>img {position:absolute;inset:7% 5%;height:86%;width:90%;object-fit:contain}
 .art .magnify {width:23px;height:23px;padding:4px;bottom:4px;right:4px}
-.structure,.comb {position:relative;overflow:hidden;aspect-ratio:100/49}
-.art :is(.structure,.comb) {position:absolute;width:90%;left:5%;top:50%;transform:translateY(-50%)}
+.structure,.comb {position:relative;overflow:hidden}
+.art .structure {position:absolute;width:90%;left:5%;top:50%;transform:translateY(-50%)}
+/* Omit the paper's panel label in both VCSEL views. */
+.structure {aspect-ratio:100/49;clip-path:polygon(7% 0, 100% 0, 100% 100%, 0 100%, 0 13%, 7% 13%)}
 .structure img {width:100%}
-/* Original Optics Letters figure. Show just the spectrum (e), preserving axes and units. */
-.comb {aspect-ratio:624/255;clip-path:polygon(0 0,8% 0,8% 1%,42% 1%,42% 4.5%,65% 4.5%,65% 1%,100% 1%,100% 100%,0 100%)}
-.comb img {position:absolute;width:316.50641%;max-width:none;top:-89.02%;left:0}
+/* Keep the whole spectrum and its axes, omitting only the corner panel label. */
+.comb {aspect-ratio:910/800;background:white}
+.art .comb {position:absolute;top:3%;height:94%;left:50%;transform:translateX(-50%)}
+.comb img {width:100%}
+.comb::after {content:"";position:absolute;inset:6% 8% 84% 82%;background:white}
 .research-grid h2 {margin:22px 0 11px;line-height:1.4;font-size:clamp(19px,1.52vw,23px);font-weight:600;display:flex;gap:10px;justify-content:space-between;align-items:center}
 .research-grid h2 svg {color:var(--blue);width:21px}
 .research-grid a:hover h2 {color:var(--blue)}
@@ -146,7 +150,7 @@ dialog .btn {min-height:41px;font-size:14px;padding-inline:16px}
 #panel {width:100%;margin:22px auto}
 #panel img {margin:auto}
 #panel.structure {max-width:126vh}
-#panel.comb {max-width:min(830px,148vh)}
+#panel.comb {max-width:min(910px,75vh)}
 #panel.quantum {width:min(702px,100%)}
 #panel.quantum img {max-height:65vh;width:auto;object-fit:contain}
 #viewer:has(.quantum) {width:min(780px,94%)}
@@ -586,7 +590,6 @@ main > section {flex:auto}
 .photo-button {width:100%;display:block;text-align:left}
 .shot {display:flex;align-items:center;justify-content:center;overflow:hidden;aspect-ratio:2.14;background:#edf2fa;border-radius:5px}
 .shot>img {width:100%;height:100%;object-fit:cover}
-.shot.college>img {object-position:55% 60%}
 .shot.laser {background:linear-gradient(135deg,#102542,#254970)}
 .shot.laser img {width:88%;height:auto;filter:drop-shadow(0 5px 5px #0004)}
 .shot.micro {background:#1e151b;gap:2px}

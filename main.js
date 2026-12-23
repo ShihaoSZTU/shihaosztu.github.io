@@ -257,7 +257,7 @@ const viewer=$('#viewer');
 const figures={
   device:{doi:'10.1063/5.0320935',ref:'S. Ding et al.',part:'Fig. 1(a)',panel:'structure',
     zh:'耦合腔 VCSEL 的结构与显微照片', en:'Coupled-mesa VCSEL structure and micrographs'},
-  comb:{doi:'10.1364/OL.532012',ref:'W. Wang, S. Ding et al.',part:'Fig. 1(e)',panel:'comb',
+  comb:{panel:'comb',
     zh:'量子点锁模激光器的光梳谱',en:'Optical frequency comb of a mode-locked quantum dot laser'},
   quantum:{zh:'载流子自旋选择与偏振压缩光发射',en:'Carrier spin selection and polarized squeezed light emission'}
 };
@@ -299,6 +299,7 @@ if(gallery) {
     const details=figure.querySelector('figcaption').cloneNode(true);
     details.querySelector('.photo-note').hidden=false;
     $('.photo-details').replaceChildren(...details.childNodes);
+    $('.photo-controls').hidden=selected.length<2;
     $('#photo-count').textContent=(current+1)+' / '+selected.length;
   }
   for(const shot of shots) shot.querySelector('button').onclick=()=>{
