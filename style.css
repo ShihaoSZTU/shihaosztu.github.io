@@ -37,22 +37,18 @@ nav a[aria-current]::after {transform:scaleX(1)}
 .hero::before {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#6e9ccc1a 1px,transparent 1px),linear-gradient(90deg,#6e9ccc1a 1px,transparent 1px);background-size:32px 32px;mask-image:radial-gradient(ellipse 40% 80% at 78% 48%,#000,transparent)}
 .hero .wrap {container-type:inline-size;display:grid;grid-template-columns:46% 53%;gap:1%;align-items:center}
 .headline {padding-block:clamp(55px,4.7vw,75px) clamp(50px,4.3vw,69px);min-width:0}
-/* The three micrographs are a single column of the original Fig. 1. */
-.devices {width:84%;justify-self:center;padding:27px 0 32px 4%;display:grid;gap:24px;position:relative}
-.devices::before {content:"";position:absolute;inset:-8% 15% 24% -6%;background:radial-gradient(ellipse closest-side,#f5faff 58%,transparent 100%)}
-.devices figure {display:grid;grid-template-columns:61% 1fr;align-items:center;min-width:0;gap:7%;position:relative}
-.device {width:100%;cursor:zoom-in;position:relative;display:block}
-/* Size the VCSEL against the full hero row, including when its columns stack. */
-.device[data-figure="device"] {min-height:44px}
-.model {width:min(118px,8.6vw);width:10cqw;margin:auto;mix-blend-mode:multiply}
-.wafer {width:100%;filter:drop-shadow(0 6px 7px #23396324)}
+/* Static hero images share a column equal to one tenth of the hero content width. */
+.devices {width:fit-content;max-width:100%;justify-self:center;display:grid;gap:24px;position:relative}
+.devices::before {content:"";position:absolute;inset:-24% -15%;background:radial-gradient(ellipse closest-side,#f5faff 30%,transparent 100%);pointer-events:none}
+.devices figure {display:grid;grid-template-columns:min(118px,8.6vw) 1fr;grid-template-columns:10cqw 1fr;align-items:center;min-width:0;gap:clamp(18px,2.3vw,32px);position:relative}
+.devices img {width:100%;height:auto}
+.model {mix-blend-mode:multiply}
+.wafer {filter:drop-shadow(0 2px 3px #23396324)}
 .devices figcaption {color:#223f64;line-height:1.55;font-weight:550;font-size:15px;text-wrap:balance}
 .devices figcaption::before {content:"";display:block;width:26px;height:2px;background:#6392d3;margin-bottom:9px}
 .devices figcaption small {display:block;color:var(--quiet);font-size:13px;font-weight:450;margin-top:3px}
 .credit a:hover {text-decoration:underline;text-underline-offset:3px}
 .credit svg {width:1em;height:1em;vertical-align:-.14em}
-.device .magnify {right:-9px;bottom:-7px}
-.device .model+.magnify {right:4%;right:calc(50% - 5cqw - 30px);bottom:5%}
 .magnify {width:29px;height:29px;padding:5px;position:absolute;right:8px;bottom:8px;background:#ffffffed;border-radius:50%;color:#36547b;box-shadow:0 0 0 1px #26467329}
 [data-figure]:is(:hover,:focus-visible) .magnify {background:var(--blue);color:white}
 .eyebrow {gap:13px;letter-spacing:.14em;font-weight:600;color:var(--blue);font-size:17px}
@@ -179,13 +175,10 @@ dialog .btn {min-height:41px;font-size:14px;padding-inline:16px}
 #panel img {margin:auto}
 #panel.structure {max-width:126vh}
 #panel.comb {max-width:min(830px,148vh)}
-#panel.array {width:min(98%,180vh)}
 #panel.quantum {width:min(702px,100%)}
 #panel.quantum img {max-height:65vh;width:auto;object-fit:contain}
 #viewer:has(.quantum) {width:min(780px,94%)}
 .art[data-figure="quantum"]>img {height:94%;top:3%}
-#panel.array img {width:100%}
-#photo-credit {color:var(--quiet)}
 .credit {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:17px;font-size:14px;line-height:1.55;color:var(--blue)}
 body:has(dialog[open]) {overflow:hidden}
 @media(min-width:901px) and (max-width:1260px){
@@ -202,8 +195,6 @@ body:has(dialog[open]) {overflow:hidden}
  .block {padding-block:66px}
 }
 @media(max-width:1000px){
- .devices {padding-left:0;width:94%}
- .devices figure {grid-template-columns:56% 1fr;gap:8%}
  .devices figcaption {font-size:13px}
  .devices figcaption small {font-size:12px}
  .person h3 {font-size:19px}
@@ -273,10 +264,8 @@ body:has(dialog[open]) {overflow:hidden}
 @media(max-width:730px){
  :root {--page:88%;--bar:64px}
  .hero .wrap {display:block}
- .devices {width:91%;max-width:395px;margin:auto;gap:16px;padding:13px 0 32px}
+ .devices {margin:auto;gap:16px;padding:18px 0 30px}
  .devices figcaption::before {width:19px;margin-bottom:6px}
- .devices .magnify {width:22px;height:22px;padding:4px}
- .device .model+.magnify {bottom:50%;transform:translateY(50%)}
  #people {grid-template-columns:1fr;gap:19px;margin:24px 0 0}
  .person {padding-top:16px}
  .person span,:lang(en) .person span {display:inline;margin:0 0 0 11px}

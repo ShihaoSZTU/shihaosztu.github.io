@@ -213,22 +213,20 @@ const viewer=$('#viewer');
 const figures={
   device:{doi:'10.1063/5.0320935',ref:'S. Ding et al.',part:'Fig. 1(a)',panel:'structure',
     zh:'耦合腔 VCSEL 的结构与显微照片', en:'Coupled-mesa VCSEL structure and micrographs'},
-  array:{zh:'锁模激光器芯片',en:'Mode-locked laser chip'},
   comb:{doi:'10.1364/OL.532012',ref:'W. Wang, S. Ding et al.',part:'Fig. 1(e)',panel:'comb',
     zh:'量子点锁模激光器的光梳谱',en:'Optical frequency comb of a mode-locked quantum dot laser'},
   quantum:{zh:'载流子自旋选择与偏振压缩光发射',en:'Carrier spin selection and polarized squeezed light emission'}
 };
-$$('[data-figure]').forEach(button=>button.onclick=()=>{
+$$('#research .art[data-figure]').forEach(button=>button.onclick=()=>{
   const key=button.dataset.figure;
   const fig=figures[key];
-  const image=key==='device'?$('.art .structure img'):button.querySelector('img');
+  const image=button.querySelector('img');
   $('#figure-title').textContent=t(fig.zh,fig.en);
   $('#panel').className=fig.panel||key;
   $('#panel img').src=image.src;
   $('#panel img').alt=image.alt;
-  $('#photo-credit').hidden=key!=='array';
   $('#source').hidden=!fig.doi;
-  $('#viewer .credit').hidden=key==='quantum';
+  $('#viewer .credit').hidden=!fig.doi;
   if(fig.doi){
     const paper=publications.find(p=>p.doi===fig.doi);
     $('#source').href='https://doi.org/'+fig.doi;
