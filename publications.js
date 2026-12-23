@@ -1,4 +1,4 @@
-// Journal articles in reverse chronological order. Set featured to true for the homepage selection.
+// Journal articles in reverse chronological order.
 const publications = [
   {
     "title": "Polarization-selected nonlinear dynamics in a weakly optically injected 1550 nm VCSEL",
@@ -110,8 +110,7 @@ const publications = [
     "year": 2026,
     "citation": "128(21), 211103",
     "doi": "10.1063/5.0320935",
-    "topic": "vcsel",
-    "featured": true
+    "topic": "vcsel"
   },
   {
     "title": "High-power dual-wavelength vertical external cavity surface emitting laser enabled by parity-time symmetric cavity design",
@@ -161,8 +160,7 @@ const publications = [
     "year": 2026,
     "citation": "20(5), e00880",
     "doi": "10.1002/lpor.202500880",
-    "topic": "vcsel",
-    "featured": true
+    "topic": "vcsel"
   },
   {
     "title": "Polarization discrimination and signal-integrity optimization for 1060 nm elliptical-aperture vertical-cavity surface-emitting lasers",
@@ -287,8 +285,7 @@ const publications = [
     "year": 2024,
     "citation": "6(3), L032021",
     "doi": "10.1103/PhysRevResearch.6.L032021",
-    "topic": "quantum",
-    "featured": true
+    "topic": "quantum"
   },
   {
     "title": "Observation of amplitude squeezing in a constant-current-driven distributed feedback quantum dot laser with optical feedback",
@@ -302,8 +299,7 @@ const publications = [
     "year": 2024,
     "citation": "1(2), 026104",
     "doi": "10.1063/5.0191416",
-    "topic": "quantum",
-    "featured": true
+    "topic": "quantum"
   },
   {
     "title": "Impact of external carrier noise on the linewidth enhancement factor of a quantum dot distributed feedback laser",
@@ -317,8 +313,7 @@ const publications = [
     "year": 2023,
     "citation": "31(21), 35343–35353",
     "doi": "10.1364/OE.496131",
-    "topic": "qd",
-    "featured": true
+    "topic": "qd"
   },
   {
     "title": "Reflection sensitivity of dual-state quantum dot lasers",

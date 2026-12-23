@@ -21,7 +21,7 @@ svg {width:1.2em;height:1.2em;stroke:currentColor;fill:none;stroke-width:1.8;str
 .skip:focus-visible {top:12px}
 .wrap {width:var(--page);margin-inline:auto}
 header {position:sticky;top:0;background:#fff;z-index:10;box-shadow:0 1px 0 #142a4c12}
-.navwrap,nav,.brand,#language,.actions,.social,.social a,.btn,.link,.sectionhead,h2,.role,.eyebrow,.bio-links,.address,.copyright,.dialog-top,.search,.pub-status,.filters,.pub-controls,.paper-actions {display:flex;align-items:center}
+.navwrap,nav,.brand,#language,.actions,.social,.social a,.btn,.link,.sectionhead,h2,.role,.eyebrow,.address,.copyright,.dialog-top,.search,.pub-status,.filters,.pub-controls,.paper-actions {display:flex;align-items:center}
 .navwrap {height:var(--bar)}
 .brand {gap:11px;font-size:24px;font-weight:700;letter-spacing:-.9px;margin-right:auto;white-space:nowrap}
 .brand img {width:47px}
@@ -36,11 +36,11 @@ nav a[aria-current]::after {transform:scaleX(1)}
 .hero {position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(114deg,#f7faff 10%,#edf5ff 63%,#deecff)}
 .hero::before {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#6e9ccc1a 1px,transparent 1px),linear-gradient(90deg,#6e9ccc1a 1px,transparent 1px);background-size:32px 32px;mask-image:radial-gradient(ellipse 40% 80% at 78% 48%,#000,transparent)}
 .hero .wrap {display:grid;grid-template-columns:46% 53%;gap:1%;align-items:center}
-.headline {padding-block:clamp(62px,5.65vw,96px) clamp(58px,5.1vw,86px);min-width:0}
+.headline {padding-block:clamp(55px,4.7vw,75px) clamp(50px,4.3vw,69px);min-width:0}
 /* The three micrographs are a single column of the original Fig. 1. */
-.devices {padding:32px 0 36px 4%;display:grid;gap:26px;position:relative}
+.devices {width:84%;justify-self:center;padding:27px 0 32px 4%;display:grid;gap:24px;position:relative}
 .devices::before {content:"";position:absolute;inset:-8% 15% 24% -6%;background:radial-gradient(ellipse closest-side,#f5faff 58%,transparent 100%)}
-.devices figure {display:grid;grid-template-columns:66% 1fr;align-items:center;min-width:0;gap:4%;position:relative}
+.devices figure {display:grid;grid-template-columns:61% 1fr;align-items:center;min-width:0;gap:7%;position:relative}
 .device {width:100%;cursor:zoom-in;position:relative;display:block}
 .model {width:95%;margin:auto;mix-blend-mode:multiply}
 .wafer {width:100%;filter:drop-shadow(0 6px 7px #23396324)}
@@ -67,7 +67,7 @@ h1 small {font:normal .61em/1.12 Georgia,"Times New Roman",serif;letter-spacing:
 .primary {color:#fff;background:var(--blue);border-color:var(--blue);box-shadow:0 4px 12px #0f45b619}
 .primary:hover {color:#fff;background:#0d40a7;border-color:#0d40a7}
 .primary:hover svg:has(use[href="#arrow"]),.link:hover svg:has(use[href="#arrow"]) {transform:translateX(3px)}
-.social {gap:clamp(18px,1.9vw,30px);margin-top:33px;color:#344d6c;flex-wrap:wrap}
+.social {gap:clamp(14px,1.5vw,24px);margin-top:33px;color:#344d6c;flex-wrap:wrap}
 .social a {gap:7px;font-size:14px;font-weight:500;line-height:1.5}
 .social svg {width:19px;height:19px}
 .orcid {text-align:center;line-height:19px;width:19px;height:19px;letter-spacing:-1px;border-radius:50%;background:currentColor;font-size:0}
@@ -102,16 +102,11 @@ h2 small {font-size:13px;letter-spacing:.15em;color:#597292;font-weight:550;alig
 .research-grid a:hover h3 svg {transform:translateX(3px)}
 .research-grid p,.bio p,.office p,.contact-grid p {font-size:16px;line-height:1.9;color:var(--body);text-wrap:pretty}
 .topic-link {margin-top:auto;padding-top:15px;font-size:14px;font-weight:500;display:none}
-.about-grid {display:grid;grid-template-columns:26% minmax(0,1fr);gap:7%;align-items:center}
-.photo {align-self:start;padding:0;max-width:295px}
+.about-grid {display:grid;grid-template-columns:18% minmax(0,1fr);gap:6%;align-items:center}
+.photo {width:100%;max-width:195px;justify-self:center}
 .photo img {width:100%;object-fit:cover;border-radius:10px;aspect-ratio: .91;object-position:center 25%}
 .bio p {margin-top:15px;font-size:17px}
 .bio h2 {margin-bottom:22px}
-.bio-links {flex-wrap:wrap;gap:32px;margin-top:23px}
-#career-btn[aria-expanded="true"] svg {transform:rotate(180deg)}
-#career {list-style-type:none;padding:10px 0 0;margin-top:20px;border-top:1px solid var(--line)}
-#career li {display:grid;grid-template-columns:140px 1fr;padding:7px 0;color:var(--body);line-height:1.6}
-#career time {color:var(--blue);font-variant-numeric:tabular-nums;font-size:15px;font-weight:500}
 #people {margin:35px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
 .person {padding-top:22px;border-top:1px solid #c5d5eb}
 .person h3 {display:inline;font-size:22px;font-weight:600}
@@ -183,16 +178,21 @@ dialog .btn {min-height:41px;font-size:14px;padding-inline:16px}
 #panel.structure {max-width:126vh}
 #panel.comb {max-width:min(830px,148vh)}
 #panel.array {width:min(98%,180vh)}
-#panel.rates {width:min(86%,104vh)}
-#panel.rates img,#panel.array img {width:100%}
+#panel.quantum {width:min(702px,100%)}
+#panel.quantum img {max-height:65vh;width:auto;object-fit:contain}
+#viewer:has(.quantum) {width:min(780px,94%)}
+.art[data-figure="quantum"]>img {height:94%;top:3%}
+#panel.array img {width:100%}
 #photo-credit {color:var(--quiet)}
-#model-note {font-size:15px;line-height:1.75;color:var(--body);margin:0 0 18px}
 .credit {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:17px;font-size:14px;line-height:1.55;color:var(--blue)}
-#license {color:var(--quiet);text-decoration:underline}
 body:has(dialog[open]) {overflow:hidden}
+@media(min-width:901px) and (max-width:1260px){
+ .social:lang(en) {column-gap:12px}
+ .social:lang(en) a {gap:4px;font-size:13px}
+}
 @media(max-width:1160px){
  :root {--page:90%;--gap:23px;--bar:74px}
- .social {column-gap:18px}
+ .social {column-gap:14px}
  .social a {gap:5px;font-size:13px}
  .role {font-size:18px}
  .intro {max-width:26em}
@@ -200,8 +200,8 @@ body:has(dialog[open]) {overflow:hidden}
  .block {padding-block:66px}
 }
 @media(max-width:1000px){
- .devices {padding-left:0}
- .devices figure {grid-template-columns:65% 1fr;gap:6%}
+ .devices {padding-left:0;width:94%}
+ .devices figure {grid-template-columns:56% 1fr;gap:8%}
  .devices figcaption {font-size:13px}
  .devices figcaption small {font-size:12px}
  .person h3 {font-size:19px}
@@ -218,14 +218,14 @@ body:has(dialog[open]) {overflow:hidden}
  .role {font-size:16px}
  .role span:before {margin-inline:12px}
  .intro {max-width:24em}
- .social {gap:12px 15px}
+ .social {gap:12px 10px}
  .social a {font-size:12px}
  .research-grid h3 {font-size:18px}
  .research-grid p,.bio p,.contact-grid p {font-size:15px}
  .research-grid h3 svg {width:17px}
  .paper {grid-template-columns:55px minmax(0,1fr);row-gap:10px}
  .paper-actions {grid-column:2;margin:0}
- .about-grid {grid-template-columns:29% minmax(0,1fr)}
+ .about-grid {grid-template-columns:21% minmax(0,1fr)}
  .filters button {font-size:14px;padding:9px 11px}
  .pub-controls {margin:25px 0 20px}
  .search {flex-grow:1;max-width:100%}
@@ -255,6 +255,11 @@ body:has(dialog[open]) {overflow:hidden}
  .art {border-radius:7px}
  .contact-grid {gap:5%;grid-template-columns:1fr 1fr}
 }
+@media(min-width:901px) and (max-width:1090px){
+ .social:lang(en) {column-gap:10px}
+ .social:lang(en) a {gap:3px;font-size:12px}
+ .social:lang(en) a svg,.social:lang(en) a b {display:none}
+}
 @media(min-width:731px) and (max-width:900px){
  .social {justify-content:space-between;gap:7px}
  .social a svg,.social a b {display:none}
@@ -264,10 +269,9 @@ body:has(dialog[open]) {overflow:hidden}
 @media(max-width:730px){
  :root {--page:88%;--bar:64px}
  .hero .wrap {display:block}
- .devices {max-width:475px;margin:auto;gap:16px;padding:12px 0 39px}
+ .devices {width:91%;max-width:395px;margin:auto;gap:16px;padding:13px 0 32px}
  .devices figcaption::before {width:19px;margin-bottom:6px}
  .devices .magnify {width:22px;height:22px;padding:4px}
- #panel.rates {width:100%}
  #people {grid-template-columns:1fr;gap:19px;margin:24px 0 0}
  .person {padding-top:16px}
  .person span,:lang(en) .person span {display:inline;margin:0 0 0 11px}
@@ -298,13 +302,10 @@ body:has(dialog[open]) {overflow:hidden}
  .research-grid h3 {margin:15px 0 7px;font-size:20px}
  .research-grid h3 svg {display:block;width:20px}
  .topic-link {display:none}
- .about-grid {display:block}
+ .about-grid {display:flow-root}
  .photo {float:right;width:26%;margin:0 0 15px 20px}
  .bio h2 {margin-bottom:16px}
  .bio p {margin-top:12px}
- .bio-links {gap:22px;clear:both}
- #career li {grid-template-columns:106px 1fr;font-size:14px}
- #career time {font-size:13px}
  .pub-controls {gap:14px;margin-top:20px}
  .search {width:100%}
  .filters {gap:3px}
@@ -324,10 +325,12 @@ body:has(dialog[open]) {overflow:hidden}
  dialog {padding:20px}
  dialog .btn {padding-inline:12px;font-size:13px}
 }
-@media(max-width:460px){
- .social {justify-content:space-between;gap:8px}
- .social a {font-size:12px;gap:4px}
+@media(max-width:535px){
+ .social {display:grid;grid-template-columns:max-content max-content;justify-content:start;gap:13px 32px}
+ .social a {font-size:13px;gap:6px}
  .social svg {width:16px;height:16px}
+}
+@media(max-width:460px){
  .orcid {width:16px;height:16px;line-height:16px}
  .orcid:after {font-size:10px;line-height:16px}
  .rg {font-size:17px}
@@ -349,7 +352,6 @@ body:has(dialog[open]) {overflow:hidden}
  h1 {font-size:39px;gap:12px}
  .role {font-size:14px}
  .btn,:lang(en) .btn {font-size:13px;padding-inline:10px;gap:6px}
- .bio-links {row-gap:12px}
  .social a svg,.social a b {display:none}
  .role span:before {margin-inline:6px}
 }

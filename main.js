@@ -6,7 +6,7 @@ const icon = id => '<svg aria-hidden="true"><use href="#' + id + '"/></svg>';
 const esc = text => String(text).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 let english = new URLSearchParams(location.search).get('lang') === 'en';
 const t = (zh,en) => english ? en : zh;
-let filter = 'featured', visible = 8, filtered = [], citation;
+let filter = 'all', visible = 8, filtered = [], citation;
 const language = $('#language'), menu = $('#menu'), nav = $('#nav'), query = $('#query');
 const pageTitle = document.title;
 const phrases = $$('[data-en]').map(el => [el,el.textContent,el.dataset.en]);
@@ -59,11 +59,6 @@ language.onclick=()=>{
   window.scrollBy({top:section.getBoundingClientRect().top-offset,behavior:'instant'});
   highlightNav();
 };
-$('#career-btn').onclick=()=>{
-  const list=$('#career');
-  list.hidden=!list.hidden;
-  $('#career-btn').setAttribute('aria-expanded',String(!list.hidden));
-};
 
 // Search across all records from the initial selection. Topic filters narrow the results.
 const normalize = s => s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[-‐‑‒–—]/g,' ').toLowerCase();
@@ -71,7 +66,6 @@ const keywords = {vcsel:'面发射 垂直腔 VCSEL',vecsel:'面发射 垂直外�
 const index = publications.map(p=>normalize([p.title,p.journal,p.year,...p.authors,p.doi,/mode-lock|comb laser/i.test(p.title)?'锁模 光梳 光频梳 comb':'',keywords[p.topic],'丁时浩'].join(' ')));
 function matches(p) {
   if(filter==='all') return true;
-  if(filter==='featured') return p.featured;
   if(filter==='qd' && p.topic==='quantum') return true;
   return p.topic===filter;
 }
@@ -79,7 +73,7 @@ function showPapers() {
   const terms=normalize(query.value.trim()).split(/\s+/);
   filtered=publications.filter((p,i)=>matches(p) && terms.every(term=>index[i].includes(term)));
   $$('.filters button').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.filter===filter)));
-  $('#count').textContent=t('共 '+filtered.length+' 篇'+(filter==='featured'?'代表作':''),filtered.length+(filtered.length===1?' paper':' papers'));
+  $('#count').textContent=t('共 '+filtered.length+' 篇',filtered.length+(filtered.length===1?' paper':' papers'));
   $('#export').hidden=filtered.length===0;
   $('#papers').innerHTML=filtered.slice(0,visible).map(p=>{
     const url='https://doi.org/'+encodeURI(p.doi);
@@ -87,8 +81,8 @@ function showPapers() {
     return '<article class="paper" lang="en"><time>'+p.year+'</time><div><h3><a href="'+url+'" rel="noopener" target="_blank">'+esc(p.title)+'</a></h3><p class="authors">'+authors+'</p><p class="journal"><em>'+esc(p.journal)+'</em> '+esc(p.citation)+' ('+p.year+')</p></div><div class="paper-actions"><a href="'+url+'" rel="noopener" target="_blank" aria-label="DOI '+esc(p.doi)+'">DOI '+icon('out')+'</a><button data-bib="'+publications.indexOf(p)+'" aria-label="'+t('引用 ','Cite ')+esc(p.title)+'">'+icon('doc')+' BibTeX</button></div></article>';
   }).join('') || '<p class="empty">'+t('未找到匹配论文。','No matching papers.')+'<button class="link" id="reset">'+t('清除筛选','Clear filters')+'</button></p>';
   const more=$('#more');
-  more.hidden=filtered.length<=visible && filter!=='featured';
-  more.innerHTML=filter==='featured'? t('查看全部 '+publications.length+' 篇论文','View all '+publications.length+' papers')+icon('arrow') : t('显示更多论文','Show more papers')+icon('down');
+  more.hidden=filtered.length<=visible;
+  more.innerHTML=t('显示更多论文','Show more papers')+icon('down');
 }
 function selectFilter(value,resetSearch=false) {
   filter=value;
@@ -96,21 +90,15 @@ function selectFilter(value,resetSearch=false) {
   if(resetSearch)query.value='';
   showPapers();
 }
-$$('[data-filter]').forEach(b=>b.onclick=()=>selectFilter(b.dataset.filter,b.dataset.filter==='featured'));
+$$('[data-filter]').forEach(b=>b.onclick=()=>selectFilter(b.dataset.filter));
 $$('[data-topic]').forEach(a=>a.onclick=()=>selectFilter(a.dataset.topic,true));
 $('#all-link').onclick=()=>selectFilter('all',true);
-query.addEventListener('input',()=>selectFilter(filter==='featured'?'all':filter));
+query.addEventListener('input',()=>selectFilter(filter));
 $('#more').onclick=()=>{
-  if(filter==='featured'){
-    selectFilter('all',true);
-    $('#publications').scrollIntoView();
-    $('button[data-filter="all"]').focus({preventScroll:true});
-  } else {
-    const old=visible;
-    visible+=8;
-    showPapers();
-    $$('.paper h3 a')[old]?.focus({preventScroll:true});
-  }
+  const old=visible;
+  visible+=8;
+  showPapers();
+  $$('.paper h3 a')[old]?.focus({preventScroll:true});
 };
 function makeBib(p) {
   const [,volume,issue,pages]=p.citation.match(/^(\d+)(?:\((\d+)\))?,\s*(.+)$/);
@@ -163,8 +151,7 @@ const figures={
   array:{zh:'锁模激光器芯片',en:'Mode-locked laser chip'},
   comb:{doi:'10.1364/OL.532012',ref:'W. Wang, S. Ding et al.',part:'Fig. 1(e)',panel:'comb',
     zh:'量子点锁模激光器的光梳谱',en:'Optical frequency comb of a mode-locked quantum dot laser'},
-  rates:{doi:'10.1103/PhysRevResearch.6.L032021',ref:'S. Zhao, S. Ding et al.',part:'Eqs. (1)–(4)',
-    zh:'量子点激光器的三能级随机速率方程',en:'Stochastic rate equations for a three-level quantum dot laser'}
+  quantum:{zh:'载流子自旋选择与偏振压缩光发射',en:'Carrier spin selection and polarized squeezed light emission'}
 };
 $$('[data-figure]').forEach(button=>button.onclick=()=>{
   const key=button.dataset.figure;
@@ -176,7 +163,7 @@ $$('[data-figure]').forEach(button=>button.onclick=()=>{
   $('#panel img').alt=image.alt;
   $('#photo-credit').hidden=key!=='array';
   $('#source').hidden=!fig.doi;
-  $('#model-note').hidden=$('#license').hidden=key!=='rates';
+  $('#viewer .credit').hidden=key==='quantum';
   if(fig.doi){
     const paper=publications.find(p=>p.doi===fig.doi);
     $('#source').href='https://doi.org/'+fig.doi;
