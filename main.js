@@ -171,11 +171,35 @@ $('#papers').onclick=e=>{
   }
   if(e.target.closest('#reset'))selectFilter('all',true);
 };
-$('.dismiss').onclick=()=>dialog.close();
-dialog.onclick=e=>{if(e.target===dialog){
-  const r=dialog.getBoundingClientRect();
-  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();
-}};
+const viewer=$('#viewer');
+const figures={
+  device:['10.1063/5.0320935','1(a)','双台面耦合 VCSEL 的结构与显微照片','Coupled-mesa VCSEL structure and micrographs'],
+  eyes:['10.1063/5.0320935','3(b)','光反馈对 VCSEL 的 PAM4 眼图的影响','VCSEL PAM4 eye diagrams under optical feedback'],
+  silicon:['10.1049/ell2.12440','1(a)','硅基 InAs/GaAs 量子点激光器剖面','Cross section of an InAs/GaAs quantum dot laser on silicon',true],
+  squeezing:['10.1063/5.0191416','1','光反馈下量子点激光器的振幅压缩测量','Measuring amplitude squeezing in a quantum dot laser with optical feedback',true]
+};
+$$('[data-figure]').forEach(button=>button.onclick=()=>{
+  const key=button.dataset.figure;
+  const [doi,number,zh,en,cc]=figures[key];
+  const paper=publications.find(p=>p.doi===doi);
+  $('#figure-title').textContent=t(zh,en);
+  $('#panel').className=key==='eyes'?'eyes':key==='device'?'structure':'';
+  $('#panel img').src=button.querySelector(key==='device'?'.plates img':'img').src;
+  $('#panel img').alt=key==='device'?t(zh,en):button.querySelector('img').alt;
+  $('#source').href='https://doi.org/'+doi;
+  $('#source span').textContent='S. Ding et al., '+paper.journal+' '+paper.citation+' ('+paper.year+'), Fig. '+number;
+  $('#license').hidden=!cc;
+  viewer.showModal();
+  viewer.scrollTop=0;
+});
+for(const box of [dialog,viewer]){
+  box.querySelector('.dismiss').onclick=()=>box.close();
+  box.onclick=e=>{
+    if(e.target!==box)return;
+    const r=box.getBoundingClientRect();
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)box.close();
+  };
+}
 $('#copy-bib').onclick=()=>copyText(makeBib(citation));
 $('#save-bib').onclick=()=>download([citation]);
 $('#export').onclick=()=>download(filtered);

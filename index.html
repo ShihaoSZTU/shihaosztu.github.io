@@ -14,13 +14,13 @@
   <meta property="og:url" content="https://shihaosztu.github.io/">
   <link rel="canonical" href="https://shihaosztu.github.io/">
   <link rel="icon" type="image/svg+xml" href="mark.svg">
-  <link rel="preload" href="laser-array.webp" as="image">
-  <link rel="stylesheet" href="style.css">
+  <link rel="preload" href="laser-array.webp?v=fig1" as="image">
+  <link rel="stylesheet" href="style.css?v=fig1">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Person","name":"Shihao Ding","alternateName":"丁时浩","url":"https://shihaosztu.github.io/","image":"https://shihaosztu.github.io/shihao-ding.jpg","jobTitle":"Assistant Professor","email":"mailto:dingshihao@sztu.edu.cn","worksFor":{"@type":"CollegeOrUniversity","name":"Shenzhen Technology University","url":"https://www.sztu.edu.cn/"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Institut Polytechnique de Paris"},{"@type":"CollegeOrUniversity","name":"Tianjin University"}],"sameAs":["https://orcid.org/0000-0003-4641-6944","https://icoc.sztu.edu.cn/info/1016/1188.htm","https://github.com/ShihaoSZTU","https://www.researchgate.net/profile/Shihao-Ding-2"]}
   </script>
   <script src="publications.js" defer></script>
-  <script src="main.js" defer></script>
+  <script src="main.js?v=fig1" defer></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -33,6 +33,7 @@
   <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol>
   <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.75"/></symbol>
   <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+  <symbol id="zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6M10 7v6"/></symbol>
   <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
   <symbol id="down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
   <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
@@ -56,7 +57,6 @@
 </header>
 <main>
   <section id="home" class="hero" aria-labelledby="name">
-    <figure><img fetchpriority="high" src="laser-array.webp" width="1536" height="1024" alt="垂直腔面发射激光器阵列概念图" data-alt="Concept illustration of a VCSEL array"></figure>
     <div class="wrap">
       <div class="headline">
         <p class="eyebrow"><span data-en="Shenzhen Technology University">深圳技术大学</span></p>
@@ -74,6 +74,17 @@
           <a href="https://github.com/ShihaoSZTU" target="_blank" rel="noopener"><svg><use href="#github"/></svg>GitHub</a>
         </div>
       </div>
+      <figure>
+        <button class="device" data-figure="device" aria-haspopup="dialog" aria-label="放大查看双台面耦合 VCSEL 结构与显微照片" data-label="Enlarge the coupled-mesa VCSEL structure and micrographs">
+          <img class="model" fetchpriority="high" src="laser-array.webp?v=fig1" width="932" height="720" alt="双台面耦合 VCSEL 三维结构" data-alt="Structure of a coupled-mesa VCSEL">
+          <span class="plates"><img src="research.webp?v=fig1" width="4004" height="4255" alt="耦合间距为 4、7 和 11 μm 的器件显微照片" data-alt="Micrographs at coupling distances of 4, 7 and 11 μm"></span>
+          <svg class="magnify" aria-hidden="true"><use href="#zoom"/></svg>
+        </button>
+        <figcaption>
+          <strong data-en="Coupled-mesa VCSEL">双台面耦合 VCSEL</strong>
+          <a href="https://doi.org/10.1063/5.0320935" target="_blank" rel="noopener">S. Ding et al., <i>Appl. Phys. Lett.</i> (2026), Fig. 1(a) <svg><use href="#out"/></svg></a>
+        </figcaption>
+      </figure>
     </div>
   </section>
   <section class="block wrap" id="research" aria-labelledby="research-title">
@@ -83,24 +94,33 @@
     </div>
     <div class="research-grid">
       <article>
+        <button class="art" data-figure="eyes" aria-haspopup="dialog" aria-label="放大查看 VCSEL 的 PAM4 眼图" data-label="Enlarge the VCSEL PAM4 eye diagrams">
+          <span class="eyes"><img src="vcsel-pam4.jpg" width="1900" height="518" alt="不同光反馈强度下，未耦合与耦合台面 VCSEL 的 PAM4 眼图对比" data-alt="PAM4 eye diagrams of uncoupled and coupled-mesa VCSELs at different optical feedback levels"></span>
+          <svg class="magnify" aria-hidden="true"><use href="#zoom"/></svg>
+        </button>
         <a href="#publications" data-topic="vcsel">
-          <div class="art art1" role="img" aria-label="耦合台面概念图" data-label="Coupled-mesa illustration"></div>
           <h3><span data-en="High-speed VCSELs">高速垂直腔面发射激光器</span><svg><use href="#arrow"/></svg></h3>
           <p data-en="How can a short optical link carry more data? We study how mode selection and coupling between laser mesas affect modulation bandwidth and stability under optical feedback.">通过选择出光模式和调节台面间耦合，研究如何提高 VCSEL 的调制带宽，并减小光反射对短距数据传输的影响。</p>
           <span class="topic-link" data-en="See related papers">查看相关论文</span>
         </a>
       </article>
       <article>
+        <button class="art" data-figure="silicon" aria-haspopup="dialog" aria-label="放大查看硅基量子点激光器剖面" data-label="Enlarge the cross section of a quantum dot laser on silicon">
+          <img src="qd-silicon.png" width="801" height="436" alt="硅基 InAs/GaAs 量子点激光器外延层结构" data-alt="Epitaxial layers of an InAs/GaAs quantum dot laser on silicon">
+          <svg class="magnify" aria-hidden="true"><use href="#zoom"/></svg>
+        </button>
         <a href="#publications" data-topic="qd">
-          <div class="art art2" role="img" aria-label="量子点有源层概念图" data-label="Quantum dot active layer illustration"></div>
           <h3><span data-en="Quantum dot lasers on silicon">硅基量子点激光器</span><svg><use href="#arrow"/></svg></h3>
           <p data-en="We study how carrier fluctuations alter the intensity and phase of light in epitaxial quantum dot lasers, and how these devices respond to direct modulation and reflections on a silicon chip.">研究外延量子点激光器中的载流子涨落如何影响光强与相位，探索硅光芯片上激光器的直接调制和抗反射能力。</p>
           <span class="topic-link" data-en="See related papers">查看相关论文</span>
         </a>
       </article>
       <article>
+        <button class="art" data-figure="squeezing" aria-haspopup="dialog" aria-label="放大查看振幅压缩实验装置" data-label="Enlarge the amplitude squeezing experiment">
+          <img src="squeezing.png" width="2300" height="1357" alt="量子点激光器光反馈与振幅压缩测量光路" data-alt="Optical feedback and amplitude squeezing measurement in a quantum dot laser">
+          <svg class="magnify" aria-hidden="true"><use href="#zoom"/></svg>
+        </button>
         <a href="#publications" data-topic="quantum">
-          <div class="art art3" role="img" aria-label="压缩光概念图" data-label="Squeezed light illustration"></div>
           <h3><span data-en="Quantum noise and squeezed light">量子噪声与压缩光</span><svg><use href="#arrow"/></svg></h3>
           <p data-en="We measure intensity fluctuations in electrically driven quantum dot lasers at room temperature and study when quiet pumping and optical feedback can bring noise below the shot-noise level.">在室温下测量电驱动量子点激光器的光强涨落，研究低噪声泵浦与光反馈如何影响振幅压缩，使光强噪声低于散粒噪声基准。</p>
           <span class="topic-link" data-en="See related papers">查看相关论文</span>
@@ -180,6 +200,14 @@
     <div class="copyright"><span>© <span id="year">2026</span> Shihao Ding</span><a class="link" href="#home"><span data-en="Back to top">返回顶部</span><svg><use href="#arrow"/></svg></a></div>
   </div>
 </footer>
+<dialog id="viewer" aria-labelledby="figure-title">
+  <div class="dialog-top"><h3 id="figure-title"></h3><button class="dismiss" aria-label="关闭" data-label="Close"><svg><use href="#close"/></svg></button></div>
+  <div id="panel"><img alt=""></div>
+  <div class="credit">
+    <a id="source" target="_blank" rel="noopener"><span></span> <svg><use href="#out"/></svg></a>
+    <a id="license" target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+  </div>
+</dialog>
 <dialog id="cite" aria-labelledby="cite-title">
   <div class="dialog-top"><h3 id="cite-title" data-en="Cite this article">引用论文</h3><button class="dismiss" aria-label="关闭" data-label="Close"><svg><use href="#close"/></svg></button></div>
   <pre tabindex="0" id="bib"></pre>
