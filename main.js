@@ -1,17 +1,5 @@
 'use strict';
 
-// Faculty listed together in the Optoelectronic Devices supervision team by SZTU.
-// Chinese name, English name, role, English role, focus, English focus, faculty URL suffix.
-const team = [
-  ['宁存政','Cun-Zheng Ning','导师团负责人','Team lead','半导体光电子器件','Semiconductor optoelectronic devices','1012/1160.htm'],
-  ['李惠','Hui Li','教授','Professor','垂直腔面发射激光器','Vertical-cavity surface-emitting lasers','1014/1164.htm'],
-  ['钟础宇','Chuyu Zhong','助理教授','Assistant Professor','硅基集成激光器','Silicon-integrated lasers','1016/1178.htm'],
-  ['丁时浩','Shihao Ding','助理教授','Assistant Professor','半导体激光器与量子光学','Semiconductor lasers and quantum optics','1016/1188.htm'],
-  ['王震','Zhen Wang','助理教授','Assistant Professor','硅基异质集成光电子器件','Heterogeneous integration on silicon','1016/1190.htm'],
-  ['刘才','Cai Liu','副教授','Associate Professor','半导体异质外延','Semiconductor heteroepitaxy','1015/1169.htm'],
-  ['曹维亚','Victoria Cao','助理教授','Assistant Professor','量子点光源与光放大器','Quantum dot sources and optical amplifiers','1016/1523.htm'],
-  ['卢金龙','Jinlong Lu','助理教授','Assistant Professor','拓扑光子晶体激光器','Topological photonic crystal lasers','1016/1514.htm']
-];
 const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
 const icon = id => '<svg aria-hidden="true"><use href="#' + id + '"/></svg>';
@@ -33,9 +21,6 @@ function translate() {
   language.querySelector('span').textContent=t('EN','中文');
   language.setAttribute('aria-label',t('Switch to English','切换至中文'));
   query.placeholder=t('搜索题名、作者、期刊或年份','Title, author, journal or year');
-  $('#people').innerHTML=team.map(([name,latin,role,post,topic,focus,path])=>
-    '<a class="person" href="https://icoc.sztu.edu.cn/info/'+path+'" target="_blank" rel="noopener"><div><strong>'+esc(t(name,latin))+'</strong><small>'+esc(t(role,post))+'</small></div>'+icon('out')+'<p>'+esc(t(topic,focus))+'</p></a>'
-  ).join('');
   showPapers();
 }
 function setMenu(open) {
@@ -82,8 +67,8 @@ $('#career-btn').onclick=()=>{
 
 // Search across all records from the initial selection. Topic filters narrow the results.
 const normalize = s => s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[-‐‑‒–—]/g,' ').toLowerCase();
-const keywords = {vcsel:'面发射 垂直腔 VCSEL',vecsel:'面发射 垂直外腔 VECSEL',qd:'量子点 激光器 qd',quantum:'量子点 激光器 压缩光 量子噪声 squeezed light qd',other:'量子点 发光器件 二极管 QLED'};
-const index = publications.map(p=>normalize([p.title,p.journal,p.year,...p.authors,p.doi,keywords[p.topic],'丁时浩'].join(' ')));
+const keywords = {vcsel:'面发射 垂直腔 VCSEL',vecsel:'面发射 垂直外腔 VECSEL',qd:'量子点 激光器 qd',quantum:'量子点 激光器 量子光源 压缩光 量子噪声 quantum light sources squeezed light qd',other:'其他 other 量子点 发光器件 二极管 QLED'};
+const index = publications.map(p=>normalize([p.title,p.journal,p.year,...p.authors,p.doi,/mode-lock|comb laser/i.test(p.title)?'锁模 光梳 光频梳 comb':'',keywords[p.topic],'丁时浩'].join(' ')));
 function matches(p) {
   if(filter==='all') return true;
   if(filter==='featured') return p.featured;
@@ -173,22 +158,30 @@ $('#papers').onclick=e=>{
 };
 const viewer=$('#viewer');
 const figures={
-  device:['10.1063/5.0320935','1(a)','双台面耦合 VCSEL 的结构与显微照片','Coupled-mesa VCSEL structure and micrographs'],
-  eyes:['10.1063/5.0320935','3(b)','光反馈对 VCSEL 的 PAM4 眼图的影响','VCSEL PAM4 eye diagrams under optical feedback'],
-  silicon:['10.1049/ell2.12440','1(a)','硅基 InAs/GaAs 量子点激光器剖面','Cross section of an InAs/GaAs quantum dot laser on silicon',true],
-  squeezing:['10.1063/5.0191416','1','光反馈下量子点激光器的振幅压缩测量','Measuring amplitude squeezing in a quantum dot laser with optical feedback',true]
+  device:{doi:'10.1063/5.0320935',ref:'S. Ding et al.',part:'Fig. 1(a)',panel:'structure',
+    zh:'耦合腔 VCSEL 的结构与显微照片', en:'Coupled-mesa VCSEL structure and micrographs'},
+  array:{zh:'锁模激光器芯片',en:'Mode-locked laser chip'},
+  comb:{doi:'10.1364/OL.532012',ref:'W. Wang, S. Ding et al.',part:'Fig. 1(e)',panel:'comb',
+    zh:'量子点锁模激光器的光梳谱',en:'Optical frequency comb of a mode-locked quantum dot laser'},
+  rates:{doi:'10.1103/PhysRevResearch.6.L032021',ref:'S. Zhao, S. Ding et al.',part:'Eqs. (1)–(4)',
+    zh:'量子点激光器的三能级随机速率方程',en:'Stochastic rate equations for a three-level quantum dot laser'}
 };
 $$('[data-figure]').forEach(button=>button.onclick=()=>{
   const key=button.dataset.figure;
-  const [doi,number,zh,en,cc]=figures[key];
-  const paper=publications.find(p=>p.doi===doi);
-  $('#figure-title').textContent=t(zh,en);
-  $('#panel').className=key==='eyes'?'eyes':key==='device'?'structure':'';
-  $('#panel img').src=button.querySelector(key==='device'?'.plates img':'img').src;
-  $('#panel img').alt=key==='device'?t(zh,en):button.querySelector('img').alt;
-  $('#source').href='https://doi.org/'+doi;
-  $('#source span').textContent='S. Ding et al., '+paper.journal+' '+paper.citation+' ('+paper.year+'), Fig. '+number;
-  $('#license').hidden=!cc;
+  const fig=figures[key];
+  const image=key==='device'?$('.art .structure img'):button.querySelector('img');
+  $('#figure-title').textContent=t(fig.zh,fig.en);
+  $('#panel').className=fig.panel||key;
+  $('#panel img').src=image.src;
+  $('#panel img').alt=image.alt;
+  $('#photo-credit').hidden=key!=='array';
+  $('#source').hidden=!fig.doi;
+  $('#model-note').hidden=$('#license').hidden=key!=='rates';
+  if(fig.doi){
+    const paper=publications.find(p=>p.doi===fig.doi);
+    $('#source').href='https://doi.org/'+fig.doi;
+    $('#source span').textContent=fig.ref+', '+(paper?paper.journal+' '+paper.citation+' ('+paper.year+')':fig.doi)+', '+fig.part;
+  }
   viewer.showModal();
   viewer.scrollTop=0;
 });
