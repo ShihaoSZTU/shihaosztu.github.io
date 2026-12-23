@@ -46,7 +46,6 @@ nav a[aria-current]::after {transform:scaleX(1)}
 .wafer {filter:drop-shadow(0 2px 3px #23396324)}
 .devices figcaption {color:#223f64;line-height:1.55;font-weight:550;font-size:15px;text-wrap:balance}
 .devices figcaption::before {content:"";display:block;width:26px;height:2px;background:#6392d3;margin-bottom:9px}
-.devices figcaption small {display:block;color:var(--quiet);font-size:13px;font-weight:450;margin-top:3px}
 .credit a:hover {text-decoration:underline;text-underline-offset:3px}
 .credit svg {width:1em;height:1em;vertical-align:-.14em}
 .magnify {width:29px;height:29px;padding:5px;position:absolute;right:8px;bottom:8px;background:#ffffffed;border-radius:50%;color:#36547b;box-shadow:0 0 0 1px #26467329}
@@ -196,7 +195,6 @@ body:has(dialog[open]) {overflow:hidden}
 }
 @media(max-width:1000px){
  .devices figcaption {font-size:13px}
- .devices figcaption small {font-size:12px}
  .person h3 {font-size:19px}
  .person span {font-size:13px;margin-left:9px}
  .person p {font-size:15px}
@@ -348,6 +346,34 @@ body:has(dialog[open]) {overflow:hidden}
  .btn,:lang(en) .btn {font-size:13px;padding-inline:10px;gap:6px}
  .social a svg,.social a b {display:none}
  .role span:before {margin-inline:6px}
+}
+/* Wide screens put the two device figures between the profile and its links. */
+@media(min-width:1024px) {
+  .hero .wrap {grid-template-columns:44% minmax(0,1fr) 30%;gap:2.5%;padding-block:clamp(60px,5.6vw,88px)}
+  .headline {display:contents}
+  .identity {min-width:0}
+  .hero-links {grid-column:3;grid-row:1;min-width:0}
+  .devices {grid-column:2;grid-row:1;width:100%;gap:28px}
+  .devices figure {gap:clamp(14px,1.5vw,24px)}
+  .devices figcaption {font-size:clamp(14px,1.08vw,16px)}
+  .hero-links .actions,.hero-links .social {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0}
+  .hero-links .actions .btn {padding:0 8px;min-height:50px;gap:9px}
+  .hero-links .actions:lang(en) .btn {font-size:15px;gap:6px;padding-inline:4px}
+  .hero-links .social {margin-top:24px;row-gap:12px}
+  .hero-links .social a {display:flex;align-items:center;justify-content:center;gap:8px;min-height:42px;font-size:14px;color:#284976;border:1px solid #b0c8e793;background:#ffffff80;border-radius:7px;white-space:nowrap}
+  .hero-links .social a:hover {color:var(--blue);border-color:var(--blue);background:#fff}
+  .hero-links .social a svg,.hero-links .social a b {display:block}
+  .intro {text-wrap:balance}
+}
+@media(min-width:1024px) and (max-width:1320px) {
+  .hero-links .actions:lang(en) .primary svg {display:none}
+}
+@media(min-width:1024px) and (max-width:1220px) {
+  .hero .wrap {grid-template-columns:43% minmax(0,1fr) 32%;gap:2%}
+  .hero-links .actions,.hero-links .social {column-gap:10px}
+  .hero-links .actions .btn {font-size:15px}
+  .hero-links .actions:lang(en) .btn {font-size:14px;gap:5px;padding:0 3px}
+  .hero-links .social a {font-size:13px;gap:5px}
 }
 @media(prefers-reduced-motion:reduce){
  :root {scroll-behavior:auto}
