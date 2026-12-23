@@ -4,18 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-title-en="Photos | Shihao Ding · SZTU">照片集 | 丁时浩 Shihao Ding · 深圳技术大学</title>
-  <meta name="description" content="丁时浩课题组的半导体激光器实拍与光刻工艺实践照片。">
+  <meta name="description" content="深圳技术大学光刻工艺实践组照，记录匀胶、对准曝光、显影和显微观察。">
   <meta name="author" content="Shihao Ding">
   <meta name="theme-color" content="#ffffff">
   <meta property="og:title" content="照片集 | 丁时浩 Shihao Ding · 深圳技术大学">
-  <meta property="og:description" content="丁时浩课题组的半导体激光器实拍与光刻工艺实践照片。">
+  <meta property="og:description" content="深圳技术大学光刻工艺实践组照，记录匀胶、对准曝光、显影和显微观察。">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://shihaosztu.github.io/shihao-ding.jpg">
+  <meta property="og:image" content="https://shihaosztu.github.io/lithography.png">
   <meta property="og:url" content="https://shihaosztu.github.io/photos.html">
   <link rel="canonical" href="https://shihaosztu.github.io/photos.html">
   <link rel="icon" type="image/svg+xml" href="mark.svg">
-  <link rel="stylesheet" href="style.css?v=sztu11">
-  <script src="main.js?v=sztu11" defer></script>
+  <link rel="stylesheet" href="style.css?v=laser12">
+  <script src="main.js?v=laser12" defer></script>
 </head>
 <body data-page="photos">
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -58,33 +58,14 @@
   <section class="block wrap" id="photos" aria-labelledby="photos-title">
     <div class="sectionhead">
       <h1 class="page-title" id="photos-title"><span data-en="Photos">照片集</span><small>PHOTOS</small></h1>
-      <div class="filters" role="group" aria-label="筛选照片" data-label="Filter photos">
-        <button data-album="all" aria-pressed="true" data-en="All">全部</button>
-        <button data-album="devices" aria-pressed="false" data-en="Devices">器件</button>
-        <button data-album="teaching" aria-pressed="false" data-en="Teaching">教学</button>
-      </div>
     </div>
     <div class="gallery">
-      <figure data-group="devices">
-        <button class="photo-button" aria-haspopup="dialog">
-          <span class="shot micro"><span class="micro-frame"><img src="research.webp?v=scholar4" alt="" loading="lazy"></span><span class="micro-frame"><img src="research.webp?v=scholar4" alt="" loading="lazy"></span><span class="micro-frame"><img src="research.webp?v=scholar4" alt="" loading="lazy"></span></span>
-          <span class="shot-title"><span data-en="Coupled-cavity VCSEL micrographs">耦合腔 VCSEL 显微照片</span><svg aria-hidden="true"><use href="#zoom"/></svg></span>
-        </button>
-        <figcaption><span class="photo-note" hidden data-en="Mesa spacings from left to right are 4, 7 and 11 μm.">从左至右，台面间距为 4、7、11 μm。</span><a href="https://doi.org/10.1063/5.0320935" target="_blank" rel="noopener" data-en="Applied Physics Letters · Fig. 1(a)">Applied Physics Letters · Fig. 1(a)</a></figcaption>
-      </figure>
-      <figure data-group="devices">
-        <button class="photo-button" aria-haspopup="dialog">
-          <span class="shot laser"><img src="mode-locked-laser.webp" alt="" loading="lazy"></span>
-          <span class="shot-title"><span data-en="Mode-locked quantum dot laser chip">量子点锁模激光器芯片</span><svg aria-hidden="true"><use href="#zoom"/></svg></span>
-        </button>
-        <figcaption><span class="photo-note" hidden data-en="Cropped chip photograph with retouching on the electrode surface.">单颗芯片实拍，已裁切并修饰电极表面。</span><span data-en="Courtesy of Shihao Ding">丁时浩提供</span></figcaption>
-      </figure>
       <figure data-group="teaching">
         <button class="photo-button" aria-haspopup="dialog">
-          <span class="shot litho"><img src="lithography.png" alt="" loading="lazy"></span>
+          <span class="shot litho"><img src="lithography.png" width="975" height="361" alt=""></span>
           <span class="shot-title"><span data-en="Photolithography training">光刻工艺实践</span><svg aria-hidden="true"><use href="#zoom"/></svg></span>
         </button>
-        <figcaption><span class="photo-note" hidden data-en="Spin coating, mask alignment and exposure, development and microscopy.">匀胶、对准曝光、显影与显微观察。</span><a href="https://icoc.sztu.edu.cn/info/1008/2085.htm" target="_blank" rel="noopener" data-en="College report · Fig. 3">学院报道 · 图 3</a></figcaption>
+        <figcaption><span class="photo-note" data-en="Spin coating, mask alignment and exposure, development and microscopy.">匀胶、对准曝光、显影与显微观察。</span><a href="https://icoc.sztu.edu.cn/info/1008/2085.htm" target="_blank" rel="noopener" data-en="College report · Fig. 3">学院报道 · 图 3</a></figcaption>
       </figure>
     </div>
   </section>
@@ -97,7 +78,8 @@
 </footer>
 <dialog id="gallery-view" aria-labelledby="gallery-title">
   <div class="dialog-top"><h2 id="gallery-title"></h2><button class="dismiss" aria-label="关闭" data-label="Close"><svg><use href="#close"/></svg></button></div>
-  <div class="enlarged"></div>
+  <div class="enlarged" tabindex="0" role="region" aria-labelledby="gallery-title" aria-describedby="photo-pan"></div>
+  <p id="photo-pan" data-en="Scroll horizontally to see all four photos.">左右滑动查看四张照片</p>
   <div class="photo-bar">
     <div class="photo-details"></div>
     <div class="photo-controls">

@@ -14,12 +14,13 @@
   <meta property="og:url" content="https://shihaosztu.github.io/">
   <link rel="canonical" href="https://shihaosztu.github.io/">
   <link rel="icon" type="image/svg+xml" href="mark.svg">
-  <link rel="preload" href="campus.png" as="image">
-  <link rel="stylesheet" href="style.css?v=sztu9">
+  <link rel="preload" href="laser-array.webp?v=scholar4" as="image">
+  <link rel="preload" href="qd-feedback.webp" as="image">
+  <link rel="stylesheet" href="style.css?v=laser12">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Person","name":"Shihao Ding","alternateName":"丁时浩","url":"https://shihaosztu.github.io/","image":"https://shihaosztu.github.io/shihao-ding.jpg","jobTitle":"Assistant Professor","email":"mailto:dingshihao@sztu.edu.cn","worksFor":{"@type":"CollegeOrUniversity","name":"Shenzhen Technology University","url":"https://www.sztu.edu.cn/"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Institut Polytechnique de Paris"},{"@type":"CollegeOrUniversity","name":"Tianjin University"}],"sameAs":["https://orcid.org/0000-0003-4641-6944","https://icoc.sztu.edu.cn/info/1016/1188.htm","https://scholar.google.com/citations?user=bprg3moAAAAJ","https://www.researchgate.net/profile/Shihao-Ding-2"]}
   </script>
-  <script src="main.js?v=sztu9" defer></script>
+  <script src="main.js?v=laser12" defer></script>
 </head>
 <body data-page="home">
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -60,12 +61,42 @@
 </header>
 <main id="content">
   <div class="banner">
-    <div class="campus"></div>
-    <div class="micrograph"></div>
+    <div class="optics" aria-hidden="true">
+      <div class="emitter">
+        <svg viewBox="0 0 932 720" focusable="false">
+          <defs>
+            <!-- Outline of the coupled mesas and substrate in the original figure. -->
+            <clipPath id="mesa-edge">
+              <path d="M39 423 285 294 Q288 269 325 247 L321 170 C320 132 375 107 444 103 C452 26 692 28 703 105 L699 176 Q735 191 741 227 L901 288 899 308 417 660 41 441Z"/>
+            </clipPath>
+            <radialGradient id="mesa-light" cx="48%" cy="18%" r="53%" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#048ced" stop-opacity=".03"/>
+              <stop offset=".47" stop-color="#164fae" stop-opacity=".42"/>
+              <stop offset="1" stop-color="#031c48" stop-opacity=".92"/>
+            </radialGradient>
+          </defs>
+          <g clip-path="url(#mesa-edge)">
+            <image href="laser-array.webp?v=scholar4" width="932" height="720"/>
+            <rect width="932" height="720" fill="url(#mesa-light)" style="mix-blend-mode:multiply"/>
+          </g>
+        </svg>
+        <div class="column-light"><i></i><i></i></div>
+        <div class="aperture"></div>
+      </div>
+      <div class="ridge">
+        <div class="die"></div>
+        <div class="edge-light"><i></i><i></i><i></i></div>
+        <div class="facet"></div>
+      </div>
+    </div>
     <div class="banner-caption">
       <p data-en="Semiconductor Laser Research Group">半导体激光器研究组</p>
       <small data-en="半导体激光器研究组">Semiconductor Laser Research Group</small>
     </div>
+    <button id="motion" type="button" hidden>
+      <svg class="pause" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6v12m6-12v12"/></svg>
+      <svg class="play" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+    </button>
   </div>
   <section id="home" class="hero" aria-labelledby="name">
     <div class="wrap">
@@ -96,7 +127,7 @@
           <figcaption>VCSEL</figcaption>
         </figure>
         <figure>
-          <img class="wafer" fetchpriority="high" src="mode-locked-laser.webp" width="2012" height="578" alt="量子点锁模激光器单颗芯片实拍，已裁切并清理电极表面斑点" data-alt="Mode-locked quantum dot laser chip photograph, cropped with electrode blemishes retouched">
+          <img class="feedback" fetchpriority="high" src="qd-feedback.webp" width="2171" height="724" alt="量子点锁模激光器、光脉冲与反馈镜示意图" data-alt="Mode-locked quantum dot laser, optical pulses and feedback mirror">
           <figcaption data-en="Quantum dot laser">量子点激光器</figcaption>
         </figure>
       </div>

@@ -26,6 +26,24 @@ const pageTitle = document.title;
 const phrases = $$('[data-en]').map(el => [el,el.textContent,el.dataset.en]);
 const labels = $$('[data-label]').map(el => [el,el.getAttribute('aria-label'),el.dataset.label]);
 const portraitAlts = $$('[data-alt]').map(el => [el,el.alt,el.dataset.alt]);
+const motion = $('#motion');
+function showMotionLabel() {
+  if (!motion) return;
+  const playing = motion.parentElement.dataset.playing === 'true';
+  motion.title = playing ? t('暂停光脉冲动画','Pause light pulses') : t('播放光脉冲动画','Play light pulses');
+  motion.setAttribute('aria-label',motion.title);
+}
+if (motion) {
+  const preference = matchMedia('(prefers-reduced-motion: reduce)');
+  const setPlaying = playing => {
+    motion.parentElement.dataset.playing = String(playing);
+    showMotionLabel();
+  };
+  motion.onclick = () => setPlaying(motion.parentElement.dataset.playing !== 'true');
+  setPlaying(!preference.matches);
+  preference.addEventListener('change', () => setPlaying(!preference.matches));
+  motion.hidden = false;
+}
 function translate() {
   document.documentElement.lang = t('zh-CN','en');
   document.title = t(pageTitle,$('title').dataset.titleEn);
@@ -34,6 +52,7 @@ function translate() {
   portraitAlts.forEach(([element,zh,en]) => element.alt=t(zh,en));
   language.querySelector('span').textContent=t('EN','中文');
   language.setAttribute('aria-label',t('Switch to English','切换至中文'));
+  showMotionLabel();
 
   for (const link of pageLinks) {
     const [name,search]=link.getAttribute('href').split('?');
