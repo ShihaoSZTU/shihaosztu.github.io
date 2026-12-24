@@ -393,7 +393,19 @@ main > section {flex:auto}
 .shortcuts a svg:last-child {height:20px;color:#6d86a8;margin-left:15px}
 .shortcuts a:hover,.shortcuts a:hover svg:last-child {color:var(--blue)}
 .shortcuts a:hover svg:last-child {transform:translateX(5px)}
-#contact {display:grid;align-items:center}
+#contact {display:flex;flex-direction:column;padding-top:clamp(40px,6svh,80px)}
+.contact-grid {flex:none;margin-block:auto;z-index:1}
+/* Fade the sky into the page. Only the transparent top edge meets the text. */
+.contact-campus {
+  position:relative;flex:1 0 38vw;max-height:66.6vw;
+  margin-top:max(-4vw,-72px);pointer-events:none;
+  --sky:linear-gradient(transparent 1%,rgb(0 0 0 / .06) 10%,rgb(0 0 0 / .6) 23%,#000 43%);
+  -webkit-mask-image:var(--sky);mask-image:var(--sky);
+}
+.contact-campus img {position:absolute;width:100%;height:100%;object-fit:cover;object-position:50% 86%}
+@media(min-aspect-ratio:3/2) and (min-width:1001px) {
+  #contact {padding-top:clamp(30px,4.5svh,56px)}
+}
 .office {border-left:1px solid #c9d9ee;padding-left:12%}
 .office svg {color:var(--blue)}
 #team,#research {display:flex;flex-direction:column;justify-content:center}
@@ -441,6 +453,8 @@ main > section {flex:auto}
   .shortcuts .emblem {width:24px;height:24px}
   .shortcuts a svg:last-child {display:none}
   .office {border:0;border-top:1px solid #c9d9ee;padding:25px 0 0}
+  #contact {padding-top:clamp(26px,4svh,44px)}
+  .contact-campus {flex-basis:56vw;max-height:85vw;margin-top:0}
   #team,#research,#publications {padding-block:36px}
   #team .person p {margin-top:8px}
   #pagination {gap:clamp(3px,1.1vw,7px);margin-top:24px}
