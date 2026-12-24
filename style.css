@@ -397,10 +397,24 @@ main > section {flex:auto}
 .office {border-left:1px solid #c9d9ee;padding-left:12%}
 .office svg {color:var(--blue)}
 #team,#research {display:flex;flex-direction:column;justify-content:center}
-#team {max-width:1080px;padding-bottom:clamp(60px,18vh,220px)}
-#team .person {padding-block:28px}
-#team .person h2 {font-size:clamp(20px,1.8vw,26px)}
-#team .person p {margin-top:20px}
+#team {max-width:1080px;padding-block:clamp(34px,5.5svh,72px)}
+#team #people,.partners {margin-top:clamp(18px,2.6svh,30px)}
+#team .person {padding-top:clamp(16px,2.6svh,28px)}
+#team .person h2,.collaborator h3 {font-size:clamp(20px,1.72vw,25px);font-weight:600;line-height:1.35}
+#team .person p {margin-top:12px}
+#collaborators {margin-top:clamp(34px,5.4svh,65px)}
+.partners {padding:0;margin-bottom:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.collaborator {display:flex;flex-direction:column;align-items:flex-start;height:100%;border-top:1px solid #c5d5eb;padding-top:clamp(16px,2.3svh,26px)}
+.institution-mark {display:flex;align-items:center;width:100%;height:clamp(62px,8.8svh,80px);margin-bottom:16px}
+.institution-mark img {object-fit:contain;object-position:left center;width:auto;height:100%;max-width:90%}
+.institution-mark img[src="hit-sz.png"] {width:min(97%,280px);height:auto;max-width:97%}
+.institution-mark img[src="ulaval.svg"] {height:88%}
+.collaborator p {font-size:clamp(15px,1.17vw,17px);line-height:1.5;color:var(--body);margin:7px 0 13px;text-wrap:pretty}
+.profile-link {margin-top:auto;color:var(--blue);display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:500;line-height:1.45}
+.profile-link svg {width:16px;height:16px}
+.collaborator:is(:hover,:focus-visible) {border-color:var(--blue);color:var(--blue)}
+.collaborator:is(:hover,:focus-visible) .profile-link span {text-decoration:underline;text-underline-offset:4px}
+.collaborator:is(:hover,:focus-visible) svg {transform:translate(2px,-2px)}
 #research {padding-block:clamp(42px,7.5vh,76px)}
 #publications {padding-block:clamp(42px,6vh,68px)}
 #pagination {display:flex;align-items:center;justify-content:center;gap:8px;margin-top:36px;font-variant-numeric:tabular-nums}
@@ -428,7 +442,6 @@ main > section {flex:auto}
   .shortcuts a svg:last-child {display:none}
   .office {border:0;border-top:1px solid #c9d9ee;padding:25px 0 0}
   #team,#research,#publications {padding-block:36px}
-  #team .person {padding-block:18px 6px}
   #team .person p {margin-top:8px}
   #pagination {gap:clamp(3px,1.1vw,7px);margin-top:24px}
   #pagination a {width:clamp(31px,9vw,40px);height:38px;font-size:14px}
@@ -814,4 +827,36 @@ main > section {flex:auto}
   .stories {margin-top:18px}
   .stories article {padding:16px 0}
   .stories p {margin:6px 0}
+}
+
+/* Team & Collaborators has the longest label in the English navigation. */
+@media(min-width:731px) and (max-width:1260px) {
+  #nav:lang(en) {gap:clamp(12px,calc(6vw - 33px),38px)}
+}
+@media(min-width:731px) and (max-width:855px) {
+  #nav:lang(en) a {font-size:13px}
+  .shortcuts:lang(en) a {gap:8px;font-size:15px}
+  .shortcuts:lang(en) a svg:last-child {display:none}
+}
+@media(max-width:730px) {
+  #collaborators {margin-top:36px}
+  #team .person {padding-block:15px 0}
+  #team #people {gap:16px}
+  .partners {grid-template-columns:1fr;gap:0}
+  .collaborator {display:grid;grid-template-columns:minmax(0,1fr) 37%;column-gap:12px;align-items:center;padding:20px 0}
+  .collaborator p {font-size:14px;margin:5px 0 8px}
+  .collaborator h3 {font-size:19px}
+  .institution-mark {grid-column:2;grid-row:1/4;justify-content:center;margin:0;height:auto}
+  .institution-mark img,.institution-mark img[src="ulaval.svg"] {max-width:100%;width:auto;height:auto;max-height:60px;object-position:center}
+  .institution-mark img[src="hit-sz.png"] {max-width:100%;width:100%}
+  .profile-link {font-size:14px;justify-self:start}
+  .shortcuts:lang(en) a {text-align:center;line-height:1.3;text-wrap:balance}
+  #team-title small {display:none}
+}
+@media(max-width:365px) {
+  .collaborator {grid-template-columns:minmax(0,1fr) 34%;column-gap:9px}
+  .collaborator h3 {font-size:17px}
+  .collaborator p {font-size:13px}
+  #team-title:lang(en) {font-size:23px}
+  #team .person span:lang(en) {display:block;margin:6px 0 0}
 }
