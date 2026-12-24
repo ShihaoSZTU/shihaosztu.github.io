@@ -27,21 +27,96 @@ const phrases = $$('[data-en]').map(el => [el,el.textContent,el.dataset.en]);
 const labels = $$('[data-label]').map(el => [el,el.getAttribute('aria-label'),el.dataset.label]);
 const portraitAlts = $$('[data-alt]').map(el => [el,el.alt,el.dataset.alt]);
 const motion = $('#motion');
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let pausedByUser = false;
+function readMotionPreference() {
+  try { pausedByUser = sessionStorage.getItem('laser-paused') === '1'; } catch {}
+  return !pausedByUser && !reduceMotion.matches;
+}
+let motionEnabled = readMotionPreference();
+
+function setupPhoton() {
+  const light = document.createElement('span');
+  light.className = 'photon';
+  light.setAttribute('aria-hidden','true');
+  let x, y, targetX, targetY, frame, previousTime, idle;
+
+  function hide() {
+    cancelAnimationFrame(frame);
+    clearTimeout(idle);
+    frame = 0;
+    x = undefined;
+    light.classList.remove('lit');
+  }
+  function animate(now) {
+    const dx = targetX - x, dy = targetY - y;
+    const distance = Math.hypot(dx, dy);
+    // Time-based easing keeps the same short lag on 60 and 120 Hz displays.
+    const k = distance < .4 ? 1 : 1 - Math.exp(-Math.max(1, now - previousTime) / 48);
+    previousTime = now;
+    x += dx * k;
+    y += dy * k;
+    light.style.transform = `translate3d(${x}px,${y}px,0) rotate(${Math.atan2(dy,dx)}rad)`;
+    light.style.setProperty('--tail', Math.min(1, distance / 65));
+    frame = k < 1 ? requestAnimationFrame(animate) : 0;
+  }
+  function track(event) {
+    if (!motionEnabled || event.pointerType !== 'mouse' || event.buttons ||
+        event.target.closest('dialog,input,textarea,select,[contenteditable]')) {
+      if (x !== undefined) hide();
+      return;
+    }
+    targetX = Math.min(event.clientX + 13, innerWidth - 6);
+    targetY = Math.min(event.clientY + 14, innerHeight - 6);
+    if (x === undefined) {
+      x = targetX;
+      y = targetY;
+      light.style.transform = `translate3d(${x}px,${y}px,0)`;
+      light.style.setProperty('--tail', 0);
+      if (!light.isConnected) document.body.append(light);
+      light.classList.add('lit');
+    }
+    if (!frame) {
+      previousTime = performance.now();
+      frame = requestAnimationFrame(animate);
+    }
+    clearTimeout(idle);
+    idle = setTimeout(hide,650);
+  }
+  document.addEventListener('pointermove',track,{passive:true});
+  document.documentElement.addEventListener('pointerleave',hide);
+  document.addEventListener('pointercancel',hide);
+  document.addEventListener('pointerdown',hide,{passive:true});
+  document.addEventListener('visibilitychange',hide);
+  window.addEventListener('blur',hide);
+  window.addEventListener('pagehide',hide);
+  return hide;
+}
+const hidePhoton = setupPhoton();
 function showMotionLabel() {
   if (!motion) return;
-  const playing = motion.parentElement.dataset.playing === 'true';
-  motion.title = playing ? t('暂停光脉冲动画','Pause light pulses') : t('播放光脉冲动画','Play light pulses');
+  motion.parentElement.dataset.playing = String(motionEnabled);
+  motion.title = motionEnabled ? t('暂停光脉冲与鼠标跟随','Pause light pulses and cursor glow') : t('开启光脉冲与鼠标跟随','Play light pulses and cursor glow');
   motion.setAttribute('aria-label',motion.title);
 }
+function syncMotion() {
+  motionEnabled = readMotionPreference();
+  hidePhoton();
+  showMotionLabel();
+}
+reduceMotion.addEventListener('change',syncMotion);
+window.addEventListener('pageshow', event => { if (event.persisted) syncMotion(); });
 if (motion) {
-  const preference = matchMedia('(prefers-reduced-motion: reduce)');
-  const setPlaying = playing => {
-    motion.parentElement.dataset.playing = String(playing);
+  motion.onclick = () => {
+    motionEnabled = !motionEnabled;
+    pausedByUser = !motionEnabled;
+    hidePhoton();
+    try {
+      if (motionEnabled) sessionStorage.removeItem('laser-paused');
+      else sessionStorage.setItem('laser-paused','1');
+    } catch {}
     showMotionLabel();
   };
-  motion.onclick = () => setPlaying(motion.parentElement.dataset.playing !== 'true');
-  setPlaying(!preference.matches);
-  preference.addEventListener('change', () => setPlaying(!preference.matches));
   motion.hidden = false;
 }
 function translate() {

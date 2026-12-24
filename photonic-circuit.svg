@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 520 328" fill="none">
+  <defs>
+    <linearGradient id="ice" x2="1" y2="0">
+      <stop stop-color="#007bbd"/><stop offset=".29" stop-color="#138adf"/><stop offset=".7" stop-color="#0456b5"/><stop offset="1" stop-color="#689eff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="#fff"/><stop offset=".22" stop-color="#2bd6ff" stop-opacity=".8"/><stop offset="1" stop-color="#44b8ff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="38" height="38" patternUnits="userSpaceOnUse">
+      <path d="M0 38V0H38" stroke="#518bd2" stroke-width=".7" opacity=".4"/>
+      <circle r="1.4" cx="19" cy="19" fill="#528fd6" opacity=".34"/>
+    </pattern>
+    <g id="resonator">
+      <circle r="33"/><circle r="29"/>
+      <path d="M-17-1h34M0-18v34" opacity=".48" stroke-width=".7"/>
+      <circle r="21" opacity=".4" stroke-dasharray="3 5"/>
+    </g>
+    <path id="guide" d="M-10 91h72c70 0 72 92 149 92h130c38 0 52 36 111 36h56"/>
+  </defs>
+  <path fill="url(#grid)" d="M0 0h520v328H0z"/>
+  <g stroke="url(#ice)" stroke-width="1.2">
+    <use xlink:href="#guide"/><use xlink:href="#guide" y="5"/>
+    <path d="M-2 169h47c85 0 82 64 168 64h304M-2 174h47c85 0 82 64 168 64h304"/>
+    <path d="M-8 221h40c58 0 77 58 149 58h322M-8 231h40c55 0 77 58 149 58h298M-8 241h40c50 0 75 58 149 58h270" opacity=".65"/>
+  </g>
+  <g stroke="#1979c9" stroke-width="1.2">
+    <use xlink:href="#resonator" x="43" y="132"/>
+    <use xlink:href="#resonator" transform="translate(248 210) scale(.62)"/>
+    <path d="M4 45h23l20 20h55l29 29h103m-193-58h26l19 19h26l25 25h39" opacity=".52"/>
+    <circle cx="175" cy="80" r="3"/><circle cx="234" cy="94" r="3"/>
+  </g>
+  <path d="M11 132a32 32 0 0 1 32-32m97 167q15 9 41 9h63" stroke="#ffb435" stroke-width="2"/>
+  <circle cx="43" cy="100" r="12" fill="url(#light)"/><circle cx="43" cy="100" r="3" fill="#ffaf22"/>
+  <circle cx="120" cy="123" r="13" fill="url(#light)"/><circle cx="120" cy="123" r="2.5" fill="#0091e6"/>
+</svg>
