@@ -1,0 +1,41 @@
+name: Deploy academic site to Tencent EdgeOne
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: edgeone-production
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: Stage the static site
+        run: |
+          mkdir -p "$RUNNER_TEMP/www"
+          git ls-files -z -- '*.html' '*.css' '*.js' '*.svg' '*.webp' '*.png' '*.jpg' '*.jpeg' '*.ico' '*.pdf' '*.woff2' '*.bib' '*.txt' '*.xml' '*.json' '*.gif' '*.avif' '*.mp4' \
+            ':!campus.png' ':!mode-locked-laser.webp' ':!probe.png' ':!qd-comb.png' ':!qd-silicon.png' ':!rate-equations.svg' ':!squeezing.png' ':!sztu-campus.jpg' ':!vcsel-pam4.jpg' | tar -cf - --null -T - | tar -x -C "$RUNNER_TEMP/www"
+          test -s "$RUNNER_TEMP/www/index.html"
+      - name: Install EdgeOne CLI
+        run: npm install --prefix "$RUNNER_TEMP/eo" --no-audit --no-fund edgeone@1.7.13
+      - name: Deploy production
+        env:
+          EDGEONE_API_TOKEN: ${{ secrets.EDGEONE_API_TOKEN }}
+        run: |
+          test -n "$EDGEONE_API_TOKEN"
+          # Keep the time-limited preview URL out of public workflow logs.
+          "$RUNNER_TEMP/eo/node_modules/.bin/edgeone" makers deploy "$RUNNER_TEMP/www" \
+            -n shihaosztu-site -e production --area global --skip-ai-gateway-sync \
+            -t "$EDGEONE_API_TOKEN" > "$RUNNER_TEMP/deploy.log"
+          echo "Deployed $GITHUB_SHA to shihaosztu-site"
