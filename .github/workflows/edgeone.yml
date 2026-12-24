@@ -29,7 +29,7 @@ jobs:
           test -s "$RUNNER_TEMP/www/index.html"
       - name: Install EdgeOne CLI
         run: npm install --prefix "$RUNNER_TEMP/eo" --no-audit --no-fund edgeone@1.7.13
-      - name: Deploy production
+      - name: Deploy existing global project
         env:
           EDGEONE_API_TOKEN: ${{ secrets.EDGEONE_API_TOKEN }}
         run: |
@@ -39,3 +39,15 @@ jobs:
             -n shihaosztu-site -e production --area global --skip-ai-gateway-sync \
             -t "$EDGEONE_API_TOKEN" > "$RUNNER_TEMP/deploy.log"
           echo "Deployed $GITHUB_SHA to shihaosztu-site"
+
+      - name: Deploy public website on icoc-semilaser.cn
+        env:
+          EDGEONE_API_TOKEN: ${{ secrets.EDGEONE_API_TOKEN }}
+        run: |
+          test -n "$EDGEONE_API_TOKEN"
+          sed -i 's|https://shihaosztu.github.io/|https://www.icoc-semilaser.cn/|g' "$RUNNER_TEMP/www/"*.html
+          grep -Fq 'href="https://www.icoc-semilaser.cn/"' "$RUNNER_TEMP/www/index.html"
+          "$RUNNER_TEMP/eo/node_modules/.bin/edgeone" makers deploy "$RUNNER_TEMP/www" \
+            -n icoc-semilaser -e production --area overseas --skip-ai-gateway-sync \
+            -t "$EDGEONE_API_TOKEN" > "$RUNNER_TEMP/deploy-overseas.log"
+          echo "Deployed $GITHUB_SHA to icoc-semilaser"
